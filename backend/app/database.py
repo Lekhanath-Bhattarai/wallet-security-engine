@@ -52,6 +52,14 @@ def init_db(db_path=DB_PATH):
                 FOREIGN KEY (recipient_wallet_id) REFERENCES wallets(id)
             );
 
+            CREATE TABLE IF NOT EXISTS sessions (
+                token_hash TEXT PRIMARY KEY,
+                user_id INTEGER NOT NULL,
+                expires_at INTEGER NOT NULL,
+                FOREIGN KEY (user_id) REFERENCES users(id)
+                    ON DELETE CASCADE
+            );
+
             CREATE INDEX IF NOT EXISTS idx_transactions_sender
             ON transactions(sender_wallet_id);
 
