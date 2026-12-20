@@ -55,6 +55,24 @@ digital wallet simulation using synthetic data.
 - Responsive React interface
 - Automated backend testing
 
+## Application Preview
+
+<div align="center">
+
+### Wallet Dashboard
+
+<img src="docs/images/wallet-dashboard.png" alt="Digital wallet dashboard" width="95%"/>
+
+### Transaction History
+
+<img src="docs/images/transaction-history.png" alt="Simulated transaction history" width="95%"/>
+
+</div>
+
+> Screenshots captured from the functional baseline release
+> using fictional accounts and virtual funds.
+
+
 ## Architecture
 
 The current baseline implementation separates the
