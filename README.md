@@ -1,5 +1,6 @@
 ﻿
 <div align="center">
+<img src="docs/images/banner.png" alt="Wallet Security Engine" width="100%"/>
 
 # Wallet Security Engine
 
