@@ -60,11 +60,62 @@ def init_db(db_path=DB_PATH):
                     ON DELETE CASCADE
             );
 
+            CREATE TABLE IF NOT EXISTS pending_payments (
+                id TEXT PRIMARY KEY,
+                sender_user_id INTEGER NOT NULL,
+                recipient_wallet_id INTEGER NOT NULL,
+
+                amount_paisa INTEGER NOT NULL
+                    CHECK (amount_paisa > 0),
+
+                remarks TEXT NOT NULL DEFAULT '',
+
+                risk_score INTEGER NOT NULL
+                    CHECK (risk_score BETWEEN 0 AND 100),
+
+                risk_level TEXT NOT NULL
+                    CHECK (risk_level IN ('medium', 'high')),
+
+                findings_json TEXT NOT NULL,
+
+                created_at_ms INTEGER NOT NULL,
+                ready_at_ms INTEGER NOT NULL,
+                expires_at_ms INTEGER NOT NULL,
+
+                status TEXT NOT NULL DEFAULT 'pending'
+                    CHECK (
+                        status IN (
+                            'pending',
+                            'completed',
+                            'cancelled',
+                            'expired'
+                        )
+                    ),
+
+                transaction_id INTEGER UNIQUE,
+
+                CHECK (ready_at_ms >= created_at_ms),
+                CHECK (expires_at_ms > ready_at_ms),
+
+                CHECK (
+                    (status = 'completed' AND transaction_id IS NOT NULL)
+                    OR
+                    (status != 'completed' AND transaction_id IS NULL)
+                ),
+
+                FOREIGN KEY (sender_user_id) REFERENCES users(id),
+                FOREIGN KEY (recipient_wallet_id) REFERENCES wallets(id),
+                FOREIGN KEY (transaction_id) REFERENCES transactions(id)
+            );
+
             CREATE INDEX IF NOT EXISTS idx_transactions_sender
             ON transactions(sender_wallet_id);
 
             CREATE INDEX IF NOT EXISTS idx_transactions_recipient
             ON transactions(recipient_wallet_id);
+
+            CREATE INDEX IF NOT EXISTS idx_pending_payments_sender
+            ON pending_payments(sender_user_id, status);
         """)
 
 
