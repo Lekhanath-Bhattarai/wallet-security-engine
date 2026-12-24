@@ -1,7 +1,8 @@
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import './App.css'
+import './PaymentWarning.css'
 
 interface User {
   id: number
@@ -21,6 +22,37 @@ interface Transaction {
   sender: string
   recipient: string
   direction: 'sent' | 'received'
+}
+
+interface RiskFinding {
+  rule_id: string
+  description: string
+  points: number
+}
+
+interface PaymentResponse {
+  status: 'completed' | 'pending' | 'cancelled' | 'expired'
+  transaction_id?: number
+  payment_id?: string
+  recipient_username?: string
+  amount_paisa: number
+  risk_score: number
+  risk_level: 'low' | 'medium' | 'high'
+  findings: RiskFinding[]
+  delay_seconds?: number
+  ready_at_ms?: number
+  expires_at_ms?: number
+}
+
+interface PendingPayment {
+  payment_id: string
+  recipient_username: string
+  amount_paisa: number
+  risk_score: number
+  risk_level: 'medium' | 'high'
+  findings: RiskFinding[]
+  delay_seconds: number
+  localDeadline: number
 }
 
 async function api<T>(
@@ -67,10 +99,14 @@ function parseAmount(value: string) {
   }
 
   const [rupees, paisa = ''] = cleaned.split('.')
-  const total = Number(rupees) * 100 +
+
+  const total =
+    Number(rupees) * 100 +
     Number(paisa.padEnd(2, '0'))
 
-  if (!Number.isSafeInteger(total) || total <= 0 || total > 10 ** 12) {
+  if (!Number.isSafeInteger(total) ||
+      total <= 0 ||
+      total > 10 ** 12) {
     throw new Error('Invalid payment amount.')
   }
 
@@ -93,6 +129,30 @@ function App() {
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
 
+  const [pending, setPending] =
+    useState<PendingPayment | null>(null)
+
+  const [remainingMs, setRemainingMs] = useState(0)
+
+  const remainingSeconds = Math.ceil(remainingMs / 1000)
+
+  useEffect(() => {
+    if (!pending || pending.delay_seconds === 0) {
+      return
+    }
+
+    const timer = window.setInterval(() => {
+      setRemainingMs(
+        Math.max(
+          0,
+          pending.localDeadline - performance.now(),
+        ),
+      )
+    }, 100)
+
+    return () => window.clearInterval(timer)
+  }, [pending])
+
   async function refreshWallet(session: string) {
     const [wallet, history] = await Promise.all([
       api<Balance>('/wallet/balance', session),
@@ -103,8 +163,32 @@ function App() {
     setTransactions(history)
   }
 
+  function clearPaymentForm() {
+    setRecipient('')
+    setAmount('')
+    setRemarks('')
+    setPending(null)
+    setRemainingMs(0)
+  }
+
+  async function completePayment() {
+    clearPaymentForm()
+    setMessage('Payment completed successfully.')
+
+    try {
+      await refreshWallet(token)
+    } catch {
+      setError(
+        'Payment completed, but the wallet display could not refresh.',
+      )
+    }
+  }
+
   async function handleLogin(event: FormEvent) {
     event.preventDefault()
+
+    if (busy) return
+
     setBusy(true)
     setError('')
     setMessage('')
@@ -124,6 +208,7 @@ function App() {
 
       await refreshWallet(result.access_token)
 
+      clearPaymentForm()
       setUser(profile)
       setToken(result.access_token)
       setPassword('')
@@ -138,31 +223,60 @@ function App() {
 
   async function handleTransfer(event: FormEvent) {
     event.preventDefault()
+
+    if (busy || pending) return
+
     setBusy(true)
     setError('')
     setMessage('')
 
     try {
-      const amountPaisa = parseAmount(amount)
+      const result = await api<PaymentResponse>(
+        '/wallet/transfer',
+        token,
+        'POST',
+        {
+          recipient_username: recipient,
+          amount_paisa: parseAmount(amount),
+          remarks,
+        },
+      )
 
-      await api('/wallet/transfer', token, 'POST', {
-        recipient_username: recipient,
-        amount_paisa: amountPaisa,
-        remarks,
-      })
-
-      setMessage('Payment completed successfully.')
-      setRecipient('')
-      setAmount('')
-      setRemarks('')
-
-      try {
-        await refreshWallet(token)
-      } catch {
-        setError(
-          'Payment completed, but the wallet display could not refresh.',
-        )
+      if (result.status === 'completed') {
+        await completePayment()
+        return
       }
+
+      if (
+        result.status === 'pending' &&
+        result.payment_id &&
+        (
+          result.risk_level === 'medium' ||
+          result.risk_level === 'high'
+        )
+      ) {
+        const delay = result.delay_seconds ?? 0
+
+        setRemainingMs(delay * 1000)
+
+        setPending({
+          payment_id: result.payment_id,
+          recipient_username:
+            result.recipient_username ?? recipient,
+          amount_paisa: result.amount_paisa,
+          risk_score: result.risk_score,
+          risk_level: result.risk_level,
+          findings: result.findings,
+          delay_seconds: delay,
+          localDeadline:
+            performance.now() + delay * 1000,
+        })
+
+        return
+      }
+
+      throw new Error('Unexpected payment status.')
+
     } catch (err) {
       setError(
         err instanceof Error ? err.message : 'Payment failed.',
@@ -172,14 +286,85 @@ function App() {
     }
   }
 
+  async function handleConfirmPayment() {
+    if (!pending || busy || remainingMs > 0) return
+
+    setBusy(true)
+    setError('')
+    setMessage('')
+
+    try {
+      const result = await api<PaymentResponse>(
+        `/wallet/payments/${pending.payment_id}/confirm`,
+        token,
+        'POST',
+      )
+
+      if (result.status === 'completed') {
+        await completePayment()
+      } else if (result.status === 'expired') {
+        clearPaymentForm()
+        setError('Payment expired. Please initiate a new payment.')
+      } else {
+        throw new Error('Unexpected confirmation status.')
+      }
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Payment confirmation failed.',
+      )
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function handleCancelPayment() {
+    if (!pending || busy) return
+
+    setBusy(true)
+    setError('')
+    setMessage('')
+
+    try {
+      const result = await api<PaymentResponse>(
+        `/wallet/payments/${pending.payment_id}/cancel`,
+        token,
+        'POST',
+      )
+
+      if (result.status === 'cancelled') {
+        clearPaymentForm()
+        setMessage('Payment cancelled. No funds were transferred.')
+      } else if (result.status === 'expired') {
+        clearPaymentForm()
+        setMessage('Payment expired. No funds were transferred.')
+      } else {
+        throw new Error('Unexpected cancellation status.')
+      }
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Payment cancellation failed.',
+      )
+    } finally {
+      setBusy(false)
+    }
+  }
+
   async function handleLogout() {
+    if (busy) return
+
     setBusy(true)
 
     try {
       await api('/auth/logout', token, 'POST')
       setError('')
     } catch {
-      setError('Local session cleared. Server logout could not be confirmed.')
+      setError(
+        'Local session cleared. Server logout could not be confirmed.',
+      )
     } finally {
       setToken('')
       setUser(null)
@@ -187,6 +372,7 @@ function App() {
       setTransactions([])
       setPassword('')
       setMessage('')
+      clearPaymentForm()
       setBusy(false)
     }
   }
@@ -229,9 +415,14 @@ function App() {
               required
             />
 
-            {error && <p className="error" role="alert">{error}</p>}
+            {error && (
+              <p className="error" role="alert">{error}</p>
+            )}
 
-            <button className="primary-button" disabled={busy}>
+            <button
+              className="primary-button"
+              disabled={busy}
+            >
               {busy ? 'Signing in...' : 'Sign in'}
             </button>
           </form>
@@ -273,7 +464,10 @@ function App() {
             <p className="muted">Your wallet</p>
             <h1>Hello, {user.username}</h1>
           </div>
-          <span className="simulation-badge">Simulation</span>
+
+          <span className="simulation-badge">
+            Simulation
+          </span>
         </header>
 
         <div className="wallet-grid">
@@ -281,51 +475,210 @@ function App() {
             <p>Available balance</p>
             <h2>{formatCurrency(balance)}</h2>
             <span>NPR · Virtual funds</span>
+
+            <div className="wallet-security-label">
+              <span className="security-status-dot" />
+              Transaction security active
+            </div>
           </section>
 
           <section className="panel" id="transfer">
             <h2>Send money</h2>
 
-            <form onSubmit={handleTransfer}>
-              <label htmlFor="recipient">Recipient username</label>
-              <input
-                id="recipient"
-                value={recipient}
-                onChange={(e) => setRecipient(e.target.value)}
-                placeholder="e.g. demo_recipient"
-                required
-              />
+            {pending ? (
+              <section
+                className={`security-warning ${pending.risk_level}`}
+                aria-labelledby="warning-title"
+              >
+                <div className="warning-heading">
+                  <span
+                    className="warning-symbol"
+                    aria-hidden="true"
+                  >
+                    !
+                  </span>
 
-              <label htmlFor="amount">Amount (NPR)</label>
-              <input
-                id="amount"
-                value={amount}
-                onChange={(e) => setAmount(e.target.value)}
-                inputMode="decimal"
-                placeholder="0.00"
-                required
-              />
+                  <div>
+                    <h3 id="warning-title">
+                      Review this payment
+                    </h3>
+                    <p>Potential scam indicators detected.</p>
+                  </div>
+                </div>
 
-              <label htmlFor="remarks">Payment remarks</label>
-              <input
-                id="remarks"
-                value={remarks}
-                onChange={(e) => setRemarks(e.target.value)}
-                placeholder="Optional"
-                maxLength={250}
-              />
+                <div className="warning-payment-summary">
+                  <div>
+                    <span>Recipient</span>
+                    <strong>{pending.recipient_username}</strong>
+                  </div>
 
-              {error && <p className="error" role="alert">{error}</p>}
-              {message && <p className="success" role="status">{message}</p>}
+                  <div>
+                    <span>Amount</span>
+                    <strong>
+                      {formatCurrency(pending.amount_paisa)}
+                    </strong>
+                  </div>
 
-              <button className="primary-button" disabled={busy}>
-                {busy ? 'Processing...' : 'Send money'}
-              </button>
-            </form>
+                  <div>
+                    <span>Risk classification</span>
+                    <strong className="risk-label">
+                      {pending.risk_level.toUpperCase()}
+                    </strong>
+                  </div>
+                </div>
+
+                <div className="warning-reasons">
+                  <h4>Why you're seeing this warning</h4>
+
+                  <ul>
+                    {pending.findings.map((finding) => (
+                      <li key={finding.rule_id}>
+                        {finding.description}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <p className="warning-advice">
+                  If someone has requested an advance payment
+                  for a prize, job, refund or other promised
+                  benefit, verify the request independently
+                  before continuing.
+                </p>
+
+                {pending.delay_seconds > 0 && (
+                  <div className="delay-container">
+                    <p>
+                      {remainingSeconds > 0
+                        ? 'Time before confirmation is available'
+                        : 'Minimum waiting period completed'}
+                    </p>
+
+                    <div
+                      className="delay-countdown"
+                      aria-label={`${remainingSeconds} seconds remaining`}
+                    >
+                      00:{String(remainingSeconds).padStart(2, '0')}
+                    </div>
+
+                    <div
+                      className="delay-progress"
+                      role="progressbar"
+                      aria-valuemin={0}
+                      aria-valuemax={pending.delay_seconds}
+                      aria-valuenow={remainingSeconds}
+                      aria-label="Remaining warning delay"
+                    >
+                      <div
+                        className="delay-progress-fill"
+                        style={{
+                          width: `${
+                            remainingMs /
+                            (pending.delay_seconds * 1000) * 100
+                          }%`,
+                        }}
+                      />
+                    </div>
+                  </div>
+                )}
+
+                {error && (
+                  <p className="error" role="alert">
+                    {error}
+                  </p>
+                )}
+
+                <div className="warning-actions">
+                  <button
+                    type="button"
+                    className="primary-button"
+                    disabled={busy || remainingMs > 0}
+                    onClick={handleConfirmPayment}
+                  >
+                    {busy
+                      ? 'Processing...'
+                      : remainingSeconds > 0
+                        ? `Confirm in ${remainingSeconds}s`
+                        : 'Confirm payment'}
+                  </button>
+
+                  <button
+                    type="button"
+                    className="cancel-payment-button"
+                    onClick={handleCancelPayment}
+                    disabled={busy}
+                  >
+                    Cancel payment
+                  </button>
+                </div>
+
+                <p className="warning-footer">
+                  No funds have been transferred yet.
+                </p>
+              </section>
+            ) : (
+              <form onSubmit={handleTransfer}>
+                <label htmlFor="recipient">
+                  Recipient username
+                </label>
+
+                <input
+                  id="recipient"
+                  value={recipient}
+                  onChange={(e) => setRecipient(e.target.value)}
+                  placeholder="e.g. demo_recipient"
+                  disabled={busy}
+                  required
+                />
+
+                <label htmlFor="amount">Amount (NPR)</label>
+
+                <input
+                  id="amount"
+                  value={amount}
+                  onChange={(e) => setAmount(e.target.value)}
+                  inputMode="decimal"
+                  placeholder="0.00"
+                  disabled={busy}
+                  required
+                />
+
+                <label htmlFor="remarks">Payment remarks</label>
+
+                <input
+                  id="remarks"
+                  value={remarks}
+                  onChange={(e) => setRemarks(e.target.value)}
+                  placeholder="Optional"
+                  maxLength={250}
+                  disabled={busy}
+                />
+
+                {error && (
+                  <p className="error" role="alert">{error}</p>
+                )}
+
+                {message && (
+                  <p className="success" role="status">
+                    {message}
+                  </p>
+                )}
+
+                <button
+                  className="primary-button"
+                  disabled={busy}
+                >
+                  {busy ? 'Assessing payment...' : 'Send money'}
+                </button>
+              </form>
+            )}
           </section>
         </div>
 
-        <section className="panel history-panel" id="history">
+        <section
+          className="panel history-panel"
+          id="history"
+        >
           <h2>Transaction history</h2>
 
           {transactions.length === 0 ? (
@@ -334,8 +687,15 @@ function App() {
             </div>
           ) : (
             transactions.map((transaction) => (
-              <div className="transaction-row" key={transaction.id}>
-                <div className={`transaction-icon ${transaction.direction}`}>
+              <div
+                className="transaction-row"
+                key={transaction.id}
+              >
+                <div
+                  className={
+                    `transaction-icon ${transaction.direction}`
+                  }
+                >
                   {transaction.direction === 'sent' ? '↗' : '↙'}
                 </div>
 
@@ -345,12 +705,21 @@ function App() {
                       ? transaction.recipient
                       : transaction.sender}
                   </strong>
-                  <span>{transaction.remarks || 'Wallet transfer'}</span>
+
+                  <span>
+                    {transaction.remarks || 'Wallet transfer'}
+                  </span>
+
                   <small>{transaction.created_at} UTC</small>
                 </div>
 
-                <strong className={`transaction-amount ${transaction.direction}`}>
+                <strong
+                  className={
+                    `transaction-amount ${transaction.direction}`
+                  }
+                >
                   {transaction.direction === 'sent' ? '−' : '+'}
+
                   {formatCurrency(transaction.amount_paisa)}
                 </strong>
               </div>
