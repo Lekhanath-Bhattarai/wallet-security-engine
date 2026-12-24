@@ -17,7 +17,11 @@ from backend.app.wallet import (
     WalletError,
     get_balance,
     get_transaction_history,
-    transfer_money,
+)
+from backend.app.payments import (
+    initiate_payment,
+    confirm_payment,
+    cancel_payment,
 )
 
 
@@ -39,12 +43,18 @@ class TransferRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     recipient_username: str = Field(min_length=3, max_length=32)
+
     amount_paisa: int = Field(
         strict=True,
         gt=0,
         le=10**12,
     )
+
     remarks: str = Field(default="", max_length=250)
+
+
+class PaymentActionRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
 
 
 def create_app(db_path=DB_PATH):
@@ -56,8 +66,11 @@ def create_app(db_path=DB_PATH):
 
     app = FastAPI(
         title="Wallet Security Engine",
-        description="Simulated digital wallet and transaction security API",
-        version="0.1.0",
+        description=(
+            "Simulated digital wallet with rule-based "
+            "transaction risk assessment and security interventions"
+        ),
+        version="0.2.0",
         lifespan=lifespan,
     )
 
@@ -129,7 +142,6 @@ def create_app(db_path=DB_PATH):
             raise HTTPException(
                 status_code=401,
                 detail="Invalid credentials",
-                headers={"WWW-Authenticate": "Bearer"},
             ) from exc
 
     @app.post("/auth/logout", tags=["Authentication"])
@@ -154,17 +166,61 @@ def create_app(db_path=DB_PATH):
                 detail=str(exc),
             ) from exc
 
-    @app.post("/wallet/transfer", tags=["Wallet"])
+    @app.post("/wallet/transfer", tags=["Payments"])
     def transfer(
         request: TransferRequest,
         user: dict = Depends(current_user),
     ):
         try:
-            return transfer_money(
+            return initiate_payment(
                 sender_user_id=user["id"],
                 recipient_username=request.recipient_username,
                 amount_paisa=request.amount_paisa,
                 remarks=request.remarks,
+                db_path=db_path,
+            )
+
+        except WalletError as exc:
+            raise HTTPException(
+                status_code=400,
+                detail=str(exc),
+            ) from exc
+
+    @app.post(
+        "/wallet/payments/{payment_id}/confirm",
+        tags=["Payments"],
+    )
+    def confirm(
+        payment_id: str,
+        request: PaymentActionRequest | None = None,
+        user: dict = Depends(current_user),
+    ):
+        try:
+            return confirm_payment(
+                sender_user_id=user["id"],
+                payment_id=payment_id,
+                db_path=db_path,
+            )
+
+        except WalletError as exc:
+            raise HTTPException(
+                status_code=400,
+                detail=str(exc),
+            ) from exc
+
+    @app.post(
+        "/wallet/payments/{payment_id}/cancel",
+        tags=["Payments"],
+    )
+    def cancel(
+        payment_id: str,
+        request: PaymentActionRequest | None = None,
+        user: dict = Depends(current_user),
+    ):
+        try:
+            return cancel_payment(
+                sender_user_id=user["id"],
+                payment_id=payment_id,
                 db_path=db_path,
             )
 
