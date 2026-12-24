@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 
 from backend.app.database import DB_PATH, get_db
 from backend.app.metadata import extract_transaction_metadata
+from backend.app.security_audit import record_assessment
 from backend.app.wallet import WalletError, transfer_money_in_db
 from engine.risk import RiskLevel, assess_transaction
 
@@ -99,21 +100,6 @@ def initiate_payment(
             "findings": findings,
         }
 
-        if assessment.level == RiskLevel.LOW:
-            result = transfer_money_in_db(
-                db,
-                sender_user_id,
-                recipient_username,
-                amount_paisa,
-                remarks,
-            )
-
-            return {
-                **result,
-                **risk_information,
-                "delay_seconds": 0,
-            }
-
         recipient = db.execute(
             """
             SELECT wallets.id
@@ -124,18 +110,42 @@ def initiate_payment(
             (recipient_username.strip().lower(),),
         ).fetchone()
 
-        payment_id = uuid.uuid4().hex
-        delay_seconds = assessment.delay_seconds
-
-        if delay_seconds >= PAYMENT_EXPIRY_SECONDS:
-            raise WalletError("Invalid payment delay configuration")
-
-        # The warning timer begins after risk assessment.
         created_at_ms = (
             current_time_ms()
             if now_ms is None
             else now_ms
         )
+
+        if assessment.level == RiskLevel.LOW:
+            result = transfer_money_in_db(
+                db,
+                sender_user_id,
+                recipient_username,
+                amount_paisa,
+                remarks,
+            )
+
+            record_assessment(
+                db=db,
+                sender_user_id=sender_user_id,
+                recipient_wallet_id=recipient["id"],
+                amount_paisa=amount_paisa,
+                assessment=assessment,
+                created_at_ms=created_at_ms,
+                transaction_id=result["transaction_id"],
+            )
+
+            return {
+                **result,
+                **risk_information,
+                "delay_seconds": 0,
+            }
+
+        payment_id = uuid.uuid4().hex
+        delay_seconds = assessment.delay_seconds
+
+        if delay_seconds >= PAYMENT_EXPIRY_SECONDS:
+            raise WalletError("Invalid payment delay configuration")
 
         ready_at_ms = (
             created_at_ms + delay_seconds * 1000
@@ -175,6 +185,16 @@ def initiate_payment(
                 ready_at_ms,
                 expires_at_ms,
             ),
+        )
+
+        record_assessment(
+            db=db,
+            sender_user_id=sender_user_id,
+            recipient_wallet_id=recipient["id"],
+            amount_paisa=amount_paisa,
+            assessment=assessment,
+            created_at_ms=created_at_ms,
+            pending_payment_id=payment_id,
         )
 
         return {

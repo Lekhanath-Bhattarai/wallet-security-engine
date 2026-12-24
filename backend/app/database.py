@@ -3,6 +3,9 @@ import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
 
+from backend.app.security_audit import init_security_schema
+
+
 DB_PATH = Path(__file__).resolve().parents[1] / "wallet.db"
 
 
@@ -117,6 +120,8 @@ def init_db(db_path=DB_PATH):
             CREATE INDEX IF NOT EXISTS idx_pending_payments_sender
             ON pending_payments(sender_user_id, status);
         """)
+
+        init_security_schema(connection)
 
 
 if __name__ == "__main__":
