@@ -12,7 +12,7 @@ from backend.app.auth import (
     logout_user,
     register_user,
 )
-from backend.app.database import DB_PATH, init_db
+from backend.app.database import DB_PATH, get_db, init_db
 from backend.app.wallet import (
     WalletError,
     get_balance,
@@ -23,6 +23,8 @@ from backend.app.payments import (
     confirm_payment,
     cancel_payment,
 )
+from backend.app.security_audit import get_security_overview
+from backend.app.pending import get_pending_payments
 
 
 class RegisterRequest(BaseModel):
@@ -70,7 +72,7 @@ def create_app(db_path=DB_PATH):
             "Simulated digital wallet with rule-based "
             "transaction risk assessment and security interventions"
         ),
-        version="0.2.0",
+        version="0.3.0",
         lifespan=lifespan,
     )
 
@@ -166,6 +168,20 @@ def create_app(db_path=DB_PATH):
                 detail=str(exc),
             ) from exc
 
+    @app.get("/wallet/history", tags=["Wallet"])
+    def history(user: dict = Depends(current_user)):
+        try:
+            return get_transaction_history(
+                user["id"],
+                db_path,
+            )
+
+        except WalletError as exc:
+            raise HTTPException(
+                status_code=400,
+                detail=str(exc),
+            ) from exc
+
     @app.post("/wallet/transfer", tags=["Payments"])
     def transfer(
         request: TransferRequest,
@@ -230,18 +246,29 @@ def create_app(db_path=DB_PATH):
                 detail=str(exc),
             ) from exc
 
-    @app.get("/wallet/history", tags=["Wallet"])
-    def history(user: dict = Depends(current_user)):
-        try:
-            return get_transaction_history(
-                user["id"],
-                db_path,
+    @app.get(
+        "/wallet/payments/pending",
+        tags=["Payments"],
+    )
+    def pending_payments(user: dict = Depends(current_user)):
+        with get_db(db_path) as db:
+            return get_pending_payments(
+                db=db,
+                user_id=user["id"],
             )
-        except WalletError as exc:
-            raise HTTPException(
-                status_code=400,
-                detail=str(exc),
-            ) from exc
+
+    @app.get(
+        "/wallet/security",
+        tags=["Security"],
+    )
+    def security_overview(user: dict = Depends(current_user)):
+        with get_db(db_path) as db:
+            db.execute("BEGIN")
+
+            return get_security_overview(
+                db=db,
+                user_id=user["id"],
+            )
 
     return app
 
