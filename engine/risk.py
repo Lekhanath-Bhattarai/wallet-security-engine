@@ -128,6 +128,14 @@ def assess_transaction(
                 points=config.RECENT_ACCOUNT_POINTS,
             )
         )
+    elif metadata.recipient_age_days <= config.ESTABLISHING_ACCOUNT_DAYS:
+        findings.append(
+            RiskFinding(
+                rule_id="R1",
+                description="Recipient account is less than 91 days old.",
+                points=config.ESTABLISHING_ACCOUNT_POINTS,
+            )
+        )
 
     # R2: First-time recipient
     if metadata.first_time_recipient:

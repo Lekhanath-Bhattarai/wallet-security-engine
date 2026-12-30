@@ -88,7 +88,7 @@ def test_high_risk_payment_logged(payment_db):
 
     record = result["assessments"][0]
 
-    assert record["risk_score"] == 80
+    assert record["risk_score"] == 75
     assert record["findings"]
 
 

@@ -158,7 +158,7 @@ def test_high_risk_payment_is_pending(payment_db):
 
     assert result["status"] == "pending"
     assert result["risk_level"] == "high"
-    assert result["risk_score"] == 80
+    assert result["risk_score"] == 75
     assert result["delay_seconds"] == 15
     assert result["ready_at_ms"] == NOW_MS + 15_000
 

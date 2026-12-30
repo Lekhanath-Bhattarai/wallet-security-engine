@@ -39,7 +39,9 @@ def test_normal_transaction(normal_transaction):
         (6, 40),
         (7, 20),
         (30, 20),
-        (31, 0),
+        (31, 10),
+        (90, 10),
+        (91, 0),
     ],
 )
 def test_recipient_account_age(
@@ -100,11 +102,22 @@ def test_transaction_velocity(normal_transaction):
 @pytest.mark.parametrize(
     "remarks, expected_score",
     [
-        ("Processing fee", 25),
+        ("Processing fee", 20),
         ("LOTTERY prize", 25),
         ("Urgent payment", 15),
-        ("lottery fee urgent", 65),
-        ("शुल्क", 25),
+        ("lottery fee urgent", 60),
+        ("शुल्क", 20),
+        ("processing fees", 20),
+        ("taxes", 20),
+        ("शुल्कको", 20),
+        ("customs", 25),
+        ("parcel fee", 45),
+        ("Online job", 25),
+        ("जागिरको", 25),
+        ("wallet KYC", 25),
+        ("room booking", 20),
+        ("confidential", 15),
+        ("Lunch with friends", 0),
         ("chittha", 25),
         ("तत्काल", 15),
     ],
@@ -127,7 +140,7 @@ def test_keyword_category_counted_once(normal_transaction):
         )
     )
 
-    assert result.score == 25
+    assert result.score == 20
 
 
 def test_partial_word_not_matched(normal_transaction):
@@ -158,7 +171,7 @@ def test_high_risk(normal_transaction):
         )
     )
 
-    assert result.score == 95
+    assert result.score == 90
     assert result.level == RiskLevel.HIGH
     assert result.delay_required is True
     assert result.delay_seconds == 15

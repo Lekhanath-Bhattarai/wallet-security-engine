@@ -262,7 +262,7 @@ def test_real_metadata_risk_assessment(metadata_db):
         now=NOW,
     )
 
-    assert result.score == 80
+    assert result.score == 75
     assert result.level == RiskLevel.HIGH
     assert result.delay_seconds == 15
 

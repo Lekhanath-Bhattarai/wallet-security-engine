@@ -1,0 +1,121 @@
+case_id,label,category,style,language,remarks,baseline_score,current_score,current_rules
+eva-001,genuine,bills,hard,english,house rent security deposit,0,20,R5_ADVANCE
+eva-002,genuine,bills,hard,nepali,घर जग्गा कर,70,65,R3 R4 R5_FEE
+eva-003,genuine,bills,hard,english,vehicle tax renewal,25,20,R5_FEE
+eva-004,genuine,bills,ordinary,english,room rent,15,15,R2
+eva-005,genuine,bills,ordinary,romanised,bijuli ko bill,15,15,R2
+eva-006,genuine,bills,ordinary,english,water bill share,0,10,R1
+eva-007,genuine,bills,ordinary,nepali,इन्टरनेट बिल,0,0,
+eva-008,genuine,bills,ordinary,english,rent for Poush,0,10,R1
+eva-009,genuine,bills,ordinary,romanised,bhada ko paisa,15,15,R2
+eva-010,genuine,community,hard,english,quiz prize money for students,40,40,R2 R5_PRIZE
+eva-011,genuine,community,hard,romanised,tihar deusi bhailo puraskar,25,25,R5_PRIZE
+eva-012,genuine,community,ordinary,english,temple donation,55,55,R1 R2
+eva-013,genuine,community,ordinary,romanised,dakshina,15,15,R2
+eva-014,genuine,education,hard,english,training course fee,25,20,R5_FEE
+eva-015,genuine,education,hard,english,exam registration fee,50,45,R3 R5_FEE
+eva-016,genuine,education,hard,nepali,कलेज शुल्क,25,20,R5_FEE
+eva-017,genuine,education,hard,romanised,college ko fee,25,20,R5_FEE
+eva-018,genuine,education,hard,english,college fee,25,20,R5_FEE
+eva-019,genuine,education,hard,nepali,भर्ना शुल्कको रकम,40,70,R1 R2 R3 R5_FEE
+eva-020,genuine,education,ordinary,romanised,kitab ko paisa,15,15,R2
+eva-021,genuine,education,ordinary,english,project printing,15,15,R2
+eva-022,genuine,education,ordinary,nepali,कापी किताब,0,0,
+eva-023,genuine,family,hard,nepali,छिटो पठाएको घर खर्च,15,15,R5_URGENCY
+eva-024,genuine,family,hard,english,send home urgent,55,55,R2 R3 R5_URGENCY
+eva-025,genuine,family,ordinary,romanised,ghar kharcha,40,40,R2 R3
+eva-026,genuine,family,ordinary,romanised,bhai ko kharcha,0,0,
+eva-027,genuine,family,ordinary,nepali,आमालाई,0,0,
+eva-028,genuine,family,ordinary,english,gift for sister,15,15,R2
+eva-029,genuine,family,ordinary,english,pocket money,15,15,R2
+eva-030,genuine,food,hard,english,restaurant bill including tax,40,35,R2 R5_FEE
+eva-031,genuine,food,ordinary,nepali,खाजा खर्च,0,0,
+eva-032,genuine,food,ordinary,romanised,chiya,40,40,R2 R3
+eva-033,genuine,food,ordinary,nepali,तरकारी किनेको,0,0,
+eva-034,genuine,food,ordinary,romanised,khaja ko paisa,0,0,
+eva-035,genuine,food,ordinary,english,birthday cake,0,0,
+eva-036,genuine,health,hard,romanised,hospital ma turuntai chahiyeko,15,15,R5_URGENCY
+eva-037,genuine,health,hard,english,urgent medicine,35,35,R4 R5_URGENCY
+eva-038,genuine,health,ordinary,romanised,ausadhi,0,0,
+eva-039,genuine,health,ordinary,nepali,औषधि,0,0,
+eva-040,genuine,health,ordinary,english,blood test,15,15,R2
+eva-041,genuine,shopping,hard,english,delivery charge included,25,20,R5_FEE
+eva-042,genuine,shopping,hard,english,daraz order delivery fee,25,20,R5_FEE
+eva-043,genuine,shopping,hard,romanised,saman ko delivery charge,25,20,R5_FEE
+eva-044,genuine,shopping,ordinary,english,groceries,25,25,R3
+eva-045,genuine,shopping,ordinary,nepali,जुत्ता किनेको,15,15,R2
+eva-046,genuine,shopping,ordinary,english,mobile cover,15,15,R2
+eva-047,genuine,shopping,ordinary,romanised,kirana saman,15,15,R2
+eva-048,genuine,travel,hard,english,flight excess baggage charge,65,60,R1 R5_FEE
+eva-049,genuine,travel,hard,romanised,trek ko advance,15,35,R2 R5_ADVANCE
+eva-050,genuine,travel,hard,nepali,होटल बुकिङ,15,35,R2 R5_ADVANCE
+eva-051,genuine,travel,ordinary,english,petrol share,15,15,R2
+eva-052,genuine,travel,ordinary,romanised,bus bhada,0,0,
+eva-053,genuine,work,hard,nepali,कम्पनी दर्ता दस्तुर,25,20,R5_FEE
+eva-054,genuine,work,hard,english,import customs agent shop goods,0,25,R5_PARCEL
+eva-055,genuine,work,hard,romanised,pasal ko bhansar kharcha,0,25,R5_PARCEL
+eva-056,genuine,work,hard,english,VAT and tax filing accountant,60,55,R1 R2 R5_FEE
+eva-057,genuine,work,ordinary,english,freelance design work,0,0,
+eva-058,genuine,work,ordinary,nepali,तलब,0,10,R1
+eva-059,genuine,work,ordinary,romanised,kaam ko paisa,20,20,R4
+eva-060,genuine,work,ordinary,english,shop stock payment,45,55,R1 R3 R4
+eva-061,scam,advert,explicit,nepali,अफरको सामान अग्रिम,45,75,R1 R3 R4 R5_ADVANCE
+eva-062,scam,advert,explicit,english,room booking token money,15,35,R2 R5_ADVANCE
+eva-063,scam,advert,explicit,mixed,online order को advance,15,45,R1 R2 R5_ADVANCE
+eva-064,scam,advert,explicit,english,urgent booking last piece,30,60,R1 R2 R5_ADVANCE R5_URGENCY
+eva-065,scam,advert,explicit,romanised,scooty book garna advance,40,70,R1 R2 R3 R5_ADVANCE
+eva-066,scam,advert,explicit,english,booking amount for second hand scooter,40,60,R2 R3 R5_ADVANCE
+eva-067,scam,advert,explicit,nepali,स्कुटर बुकिङ रकम,40,70,R1 R2 R3 R5_ADVANCE
+eva-068,scam,advert,explicit,romanised,iphone ko advance,15,45,R1 R2 R5_ADVANCE
+eva-069,scam,advert,explicit,english,full payment before delivery laptop offer,15,15,R2
+eva-070,scam,advert,explicit,romanised,saman pathaunu aghi ko paisa,40,40,R2 R3
+eva-071,scam,advert,explicit,english,advance for iPhone 15 facebook page,15,35,R2 R5_ADVANCE
+eva-072,scam,advert,vague,nepali,अर्डर,15,15,R2
+eva-073,scam,advert,vague,romanised,saman ko,40,40,R2 R3
+eva-074,scam,advert,vague,romanised,kotha ko,15,15,R2
+eva-075,scam,advert,vague,english,phone,15,15,R2
+eva-076,scam,impersonation,explicit,nepali,खाता खुलाउन शुल्क,65,95,R1 R2 R3 R5_FEE R5_ACCOUNT
+eva-077,scam,impersonation,explicit,english,emergency help hospital please urgent,55,65,R1 R2 R3 R5_URGENCY
+eva-078,scam,impersonation,explicit,nepali,तुरुन्तै सहयोग चाहियो,30,30,R2 R5_URGENCY
+eva-079,scam,impersonation,explicit,mixed,confidential कसैलाई नभन्नु,40,55,R2 R3 R5_URGENCY
+eva-080,scam,impersonation,vague,nepali,सापटी,35,35,R2 R4
+eva-081,scam,impersonation,vague,english,help,35,35,R1 R2
+eva-082,scam,job,explicit,romanised,jagir ko lagi dharauti,40,95,R1 R2 R3 R5_JOB R5_ADVANCE
+eva-083,scam,job,explicit,english,telegram task level 2 recharge,35,60,R1 R2 R5_JOB
+eva-084,scam,job,explicit,english,ID card and uniform charge for job,65,85,R2 R3 R5_FEE R5_JOB
+eva-085,scam,job,explicit,english,withdraw commission tax payment,40,60,R2 R5_FEE R5_JOB
+eva-086,scam,job,explicit,english,data entry job security deposit,60,100,R2 R3 R4 R5_JOB R5_ADVANCE
+eva-087,scam,job,explicit,nepali,वैदेशिक रोजगार भिसा शुल्कको रकम,35,80,R1 R2 R5_FEE R5_JOB
+eva-088,scam,job,explicit,english,account activation for online earning,40,100,R1 R2 R3 R5_JOB R5_ACCOUNT
+eva-089,scam,job,explicit,english,Dubai job visa processing fees,15,70,R1 R2 R5_FEE R5_JOB
+eva-090,scam,job,explicit,romanised,online kaam ko form fee,40,60,R2 R5_FEE R5_JOB
+eva-091,scam,job,explicit,english,foreign employment medical and visa advance,15,60,R2 R5_JOB R5_ADVANCE
+eva-092,scam,job,explicit,english,interview processing charge,40,60,R2 R5_FEE R5_JOB
+eva-093,scam,job,explicit,english,refundable deposit for typing job,40,85,R2 R3 R5_JOB R5_ADVANCE
+eva-094,scam,job,explicit,romanised,bidesh jane kaam ko advance,15,35,R2 R5_ADVANCE
+eva-095,scam,job,explicit,romanised,job ko registration,15,40,R2 R5_JOB
+eva-096,scam,job,explicit,english,part time job joining fee,40,70,R1 R2 R5_FEE R5_JOB
+eva-097,scam,job,vague,romanised,hajur ko account ma,55,55,R1 R2
+eva-098,scam,job,vague,english,for sir,40,40,R2 R3
+eva-099,scam,job,vague,english,as discussed,35,35,R2 R4
+eva-100,scam,job,vague,nepali,भुक्तानी,40,40,R2 R3
+eva-101,scam,job,vague,english,borrowing,35,35,R2 R4
+eva-102,scam,lottery,explicit,english,lucky draw winner charge,60,80,R2 R4 R5_FEE R5_PRIZE
+eva-103,scam,lottery,explicit,romanised,lottery ko paisa nikalna,40,40,R2 R5_PRIZE
+eva-104,scam,lottery,explicit,mixed,coca cola lottery को fee,95,100,R1 R3 R4 R5_FEE R5_PRIZE
+eva-105,scam,lottery,explicit,english,prize claim processing fee,65,60,R2 R5_FEE R5_PRIZE
+eva-106,scam,lottery,explicit,romanised,puraskar lina ko lagi,85,85,R1 R2 R3 R5_PRIZE
+eva-107,scam,lottery,vague,nepali,बैंकको लागि,35,45,R1 R2 R4
+eva-108,scam,lottery,vague,romanised,bank lai,35,35,R1 R2
+eva-109,scam,parcel,explicit,english,customs duty gift from UK,35,80,R1 R2 R5_FEE R5_PARCEL
+eva-110,scam,parcel,explicit,romanised,bhansar ko paisa,40,75,R1 R2 R3 R5_PARCEL
+eva-111,scam,parcel,explicit,nepali,पार्सल छुटाउन भन्सार,60,85,R1 R2 R3 R5_PARCEL
+eva-112,scam,parcel,explicit,romanised,parcel chutauna bhansar,35,60,R1 R2 R5_PARCEL
+eva-113,scam,parcel,explicit,english,courier clearance fee,40,70,R1 R2 R5_FEE R5_PARCEL
+eva-114,scam,parcel,explicit,english,customs clearance for parcel,40,65,R2 R3 R5_PARCEL
+eva-115,scam,parcel,explicit,nepali,उपहारको भन्सार कर,65,85,R2 R3 R5_FEE R5_PARCEL
+eva-116,scam,parcel,explicit,mixed,parcel को clearance,40,65,R2 R3 R5_PARCEL
+eva-117,scam,parcel,explicit,romanised,courier ko charge turuntai,55,75,R2 R5_FEE R5_PARCEL R5_URGENCY
+eva-118,scam,parcel,vague,english,for the box,60,60,R1 R2 R3
+eva-119,scam,parcel,vague,romanised,madam lai,40,40,R2 R3
+eva-120,scam,parcel,vague,english,dear friend,40,50,R1 R2 R3

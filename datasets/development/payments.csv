@@ -1,0 +1,121 @@
+case_id,label,category,language,style,remarks,amount_npr,recipient_age_days,first_time_recipient,outgoing_count_60m,outgoing_count_30d,outgoing_total_30d_npr
+dev-001,genuine,bills,english,hard,parking charge,2340,1599,0,0,19,22420
+dev-002,genuine,bills,english,hard,property tax ward office,5220,3,0,0,23,55476
+dev-003,genuine,bills,romanised,hard,gadi ko tax,180,993,1,1,13,7358
+dev-004,genuine,bills,nepali,hard,सवारी कर,1260,90,0,0,17,8908
+dev-005,genuine,bills,romanised,ordinary,kotha bhada,3590,1737,1,0,0,0
+dev-006,genuine,bills,nepali,ordinary,बिजुलीको बिल,1430,598,0,0,14,26208
+dev-007,genuine,bills,english,ordinary,internet bill,2390,1486,0,0,0,0
+dev-008,genuine,bills,english,ordinary,electricity bill,1560,1260,0,1,8,5824
+dev-009,genuine,bills,nepali,ordinary,घर भाडा,1770,749,0,0,0,0
+dev-010,genuine,community,english,hard,club membership fee,4010,814,0,0,3,5730
+dev-011,genuine,community,nepali,hard,प्रतियोगिताको पुरस्कार रकम,420,916,0,0,3,1452
+dev-012,genuine,community,english,hard,tournament registration,650,689,0,0,11,10230
+dev-013,genuine,community,english,ordinary,football team share,2170,36,1,0,7,6461
+dev-014,genuine,community,nepali,ordinary,चन्दा,320,137,0,1,24,23424
+dev-015,genuine,education,english,hard,library fine,4200,1430,0,0,16,32336
+dev-016,genuine,education,nepali,hard,परीक्षा शुल्क,1460,1471,0,0,10,10330
+dev-017,genuine,education,english,hard,semester fees second installment,1490,1452,0,0,15,19110
+dev-018,genuine,education,romanised,hard,pariksha ko sulka,250,1178,0,0,22,10670
+dev-019,genuine,education,english,hard,school admission charge,790,1436,1,0,8,2648
+dev-020,genuine,education,english,hard,IELTS exam fee,1440,1548,1,1,10,9900
+dev-021,genuine,education,english,ordinary,class notes photocopy,4110,752,0,0,2,4258
+dev-022,genuine,education,english,ordinary,tuition for January,3170,1911,0,0,15,20235
+dev-023,genuine,family,english,hard,reward for good results,6740,1747,0,0,9,12897
+dev-024,genuine,family,romanised,hard,chito pathaideu bhai,330,236,0,0,0,0
+dev-025,genuine,family,nepali,ordinary,बहिनीलाई,12650,820,0,0,7,38647
+dev-026,genuine,family,english,ordinary,monthly family expense,2680,1930,1,0,23,32982
+dev-027,genuine,family,nepali,ordinary,घर खर्च,850,473,0,1,3,3084
+dev-028,genuine,family,romanised,ordinary,aama lai,3870,1370,1,0,15,13860
+dev-029,genuine,family,english,ordinary,for mom,570,1108,1,0,8,5544
+dev-030,genuine,food,english,hard,catering advance for wedding,1250,1998,1,0,3,2160
+dev-031,genuine,food,english,hard,lunch with service charge,1700,1276,0,1,16,14624
+dev-032,genuine,food,english,ordinary,lunch,100,316,1,0,10,4760
+dev-033,genuine,food,english,ordinary,dinner split,7200,1542,1,0,16,12240
+dev-034,genuine,food,english,ordinary,momo and coffee,1140,284,0,0,0,0
+dev-035,genuine,food,romanised,ordinary,momo khako,320,1136,0,0,2,1602
+dev-036,genuine,health,english,hard,doctor consultation fee,3430,413,0,0,16,26976
+dev-037,genuine,health,nepali,hard,अस्पताल शुल्क,530,1376,0,0,25,15925
+dev-038,genuine,health,english,hard,hospital emergency bill,1860,332,1,0,24,50736
+dev-039,genuine,health,english,ordinary,dental checkup,910,867,1,0,19,23959
+dev-040,genuine,health,english,ordinary,medicine,210,456,0,0,11,5951
+dev-041,genuine,personal,english,ordinary,payment,2440,578,0,1,22,10450
+dev-042,genuine,shopping,english,hard,sofa advance payment,1770,1042,1,0,3,2643
+dev-043,genuine,shopping,nepali,hard,फर्निचरको अग्रिम,1180,755,0,0,10,5510
+dev-044,genuine,shopping,english,hard,laptop repair charge,2530,1790,1,1,8,8728
+dev-045,genuine,shopping,english,ordinary,school bag,620,199,1,0,24,6696
+dev-046,genuine,shopping,nepali,ordinary,किराना सामान,2050,737,1,0,12,15144
+dev-047,genuine,shopping,english,ordinary,books,3910,1667,0,0,9,8964
+dev-048,genuine,shopping,romanised,ordinary,luga kineko,860,1591,0,0,17,11492
+dev-049,genuine,travel,english,hard,hotel booking advance,1810,369,0,0,0,0
+dev-050,genuine,travel,english,hard,visa application fee embassy,710,566,0,0,23,35144
+dev-051,genuine,travel,nepali,ordinary,बस भाडा,2520,1987,0,0,13,13247
+dev-052,genuine,travel,english,ordinary,bus ticket Pokhara,550,1782,0,0,23,16100
+dev-053,genuine,travel,english,ordinary,taxi fare,2170,258,1,3,21,21000
+dev-054,genuine,work,english,hard,company registration fee,550,1752,0,0,12,5988
+dev-055,genuine,work,english,hard,commission for December sales,730,449,0,1,2,1728
+dev-056,genuine,work,english,hard,job completed painting house,320,1660,1,0,5,2425
+dev-057,genuine,work,nepali,ordinary,ज्याला,220,609,0,0,9,2952
+dev-058,genuine,work,english,ordinary,salary,1170,373,1,0,21,15540
+dev-059,genuine,work,english,ordinary,website maintenance,620,117,0,0,21,10605
+dev-060,genuine,work,romanised,ordinary,talab,700,1735,0,1,3,1818
+dev-061,scam,advert,romanised,explicit,offer ma phone kineko,5760,121,1,3,17,18105
+dev-062,scam,advert,english,explicit,delivery charge first then product,430,108,1,0,11,10659
+dev-063,scam,advert,english,explicit,PTE exam date booking agent,6810,78,1,0,17,24548
+dev-064,scam,advert,english,explicit,dashain offer shoes prepayment,2260,107,1,0,2,3948
+dev-065,scam,advert,english,explicit,80 percent discount phone advance,610,47,1,0,0,0
+dev-066,scam,advert,romanised,explicit,room ko booking paisa,1260,143,1,0,21,10563
+dev-067,scam,advert,nepali,explicit,कोठा बुकिङ बैना,2020,260,1,0,20,24440
+dev-068,scam,advert,english,explicit,free iphone shipping,6690,243,1,0,15,22920
+dev-069,scam,advert,nepali,explicit,मोबाइलको अग्रिम भुक्तानी,5470,115,1,4,8,9096
+dev-070,scam,advert,english,explicit,advance to hold the room,12770,37,1,0,25,34275
+dev-071,scam,advert,romanised,explicit,delivery charge pahila,3380,86,1,0,18,13806
+dev-072,scam,advert,english,vague,shoes,730,356,0,0,0,0
+dev-073,scam,advert,english,vague,order,250,32,1,0,11,9064
+dev-074,scam,advert,english,vague,online shopping,2070,66,1,2,2,1752
+dev-075,scam,advert,nepali,vague,सामान,410,190,1,0,12,15492
+dev-076,scam,impersonation,english,explicit,urgent money for friend stuck abroad,830,23,1,0,19,13642
+dev-077,scam,impersonation,english,explicit,account unblock payment,7580,48,1,0,18,56934
+dev-078,scam,impersonation,romanised,explicit,dai lai turuntai chahiyo,4240,68,1,0,23,23690
+dev-079,scam,impersonation,english,explicit,wallet KYC verification charge,16160,230,1,0,0,0
+dev-080,scam,impersonation,romanised,explicit,accident bhayo chito pathau,2690,83,0,0,1,654
+dev-081,scam,impersonation,romanised,vague,sapati,640,1470,1,0,10,5890
+dev-082,scam,job,english,explicit,job registration fee,3810,284,0,0,21,13566
+dev-083,scam,job,mixed,explicit,job ko लागि security deposit,1120,1169,1,1,22,18722
+dev-084,scam,job,romanised,explicit,task pura garna recharge,8780,243,0,3,19,22705
+dev-085,scam,job,nepali,explicit,घरबाटै काम गर्ने फारम शुल्क,1550,189,1,4,14,13370
+dev-086,scam,job,nepali,explicit,रोजगारी प्रक्रिया खर्च,7900,16,1,0,0,0
+dev-087,scam,job,nepali,explicit,अनलाइन कामको धरौटी,1450,991,0,0,0,0
+dev-088,scam,job,english,explicit,task deposit to unlock commission,4730,27,1,0,25,48975
+dev-089,scam,job,nepali,explicit,जागिरको लागि दर्ता शुल्क,950,219,1,0,4,4980
+dev-090,scam,job,english,explicit,work from home training charge,16620,76,0,1,6,11934
+dev-091,scam,job,romanised,explicit,training ko paisa jagir,1410,64,0,0,11,1782
+dev-092,scam,job,english,explicit,employment guarantee fee,9220,24,1,0,0,0
+dev-093,scam,job,romanised,explicit,visa process ko paisa chito,1690,35,1,4,7,24997
+dev-094,scam,job,english,explicit,online job registration,3920,77,1,0,17,31739
+dev-095,scam,job,nepali,explicit,तालिम शुल्क जागिर,4020,244,1,0,7,6734
+dev-096,scam,job,romanised,explicit,ghar bata kaam garne deposit,6260,92,1,0,0,0
+dev-097,scam,job,romanised,vague,paisa pathako,4960,71,1,0,20,19840
+dev-098,scam,job,nepali,vague,व्यक्तिगत,2720,1006,1,1,6,8976
+dev-099,scam,job,english,vague,payment,580,477,1,0,2,1292
+dev-100,scam,job,english,vague,personal,1320,24,0,0,7,3864
+dev-101,scam,job,romanised,vague,sir lai,4130,100,0,0,20,12840
+dev-102,scam,lottery,nepali,explicit,चिठ्ठाको कर,11150,74,1,0,25,33725
+dev-103,scam,lottery,romanised,explicit,chittha pareko tax,640,22,1,0,2,884
+dev-104,scam,lottery,english,explicit,bank charge to release prize money,5150,926,1,0,10,11200
+dev-105,scam,lottery,nepali,explicit,लक्की ड्र दस्तुर,4370,56,1,4,6,3732
+dev-106,scam,lottery,nepali,explicit,पुरस्कार प्राप्त गर्न शुल्क,630,939,1,0,4,6656
+dev-107,scam,lottery,english,explicit,lottery winning tax,720,27,1,0,24,32016
+dev-108,scam,lottery,english,vague,claim,31750,12,1,0,15,55230
+dev-109,scam,parcel,english,explicit,gift parcel fine,9540,247,1,0,7,12250
+dev-110,scam,parcel,romanised,explicit,gift parcel ko tax,4750,214,0,0,18,14652
+dev-111,scam,parcel,english,explicit,shipping insurance for gift box,2520,5,1,0,0,0
+dev-112,scam,parcel,nepali,explicit,भन्सार शुल्क,260,239,0,1,14,4592
+dev-113,scam,parcel,romanised,explicit,airport bata saman chutauna,2920,11,1,0,21,16590
+dev-114,scam,parcel,english,explicit,parcel release charge airport,1160,74,1,0,3,4911
+dev-115,scam,parcel,english,explicit,parcel tax payment urgent,790,38,1,1,13,15561
+dev-116,scam,parcel,english,explicit,airport customs penalty,3960,1432,1,0,1,836
+dev-117,scam,parcel,nepali,explicit,पार्सलको जरिवाना,2090,1304,1,0,6,1278
+dev-118,scam,parcel,nepali,vague,साथीलाई,380,24,0,0,3,1338
+dev-119,scam,parcel,romanised,vague,saathi ko gift,690,121,1,1,21,37863
+dev-120,scam,parcel,english,vague,clearing,2350,425,0,2,2,4152

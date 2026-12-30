@@ -1,0 +1,121 @@
+case_id,label,category,style,language,remarks,baseline_score,current_score,current_rules
+dev-001,genuine,bills,hard,english,parking charge,25,20,R5_FEE
+dev-002,genuine,bills,hard,english,property tax ward office,65,60,R1 R5_FEE
+dev-003,genuine,bills,hard,romanised,gadi ko tax,40,35,R2 R5_FEE
+dev-004,genuine,bills,hard,nepali,सवारी कर,25,30,R1 R5_FEE
+dev-005,genuine,bills,ordinary,romanised,kotha bhada,15,15,R2
+dev-006,genuine,bills,ordinary,nepali,बिजुलीको बिल,0,0,
+dev-007,genuine,bills,ordinary,english,internet bill,0,0,
+dev-008,genuine,bills,ordinary,english,electricity bill,0,0,
+dev-009,genuine,bills,ordinary,nepali,घर भाडा,0,0,
+dev-010,genuine,community,hard,english,club membership fee,25,20,R5_FEE
+dev-011,genuine,community,hard,nepali,प्रतियोगिताको पुरस्कार रकम,25,25,R5_PRIZE
+dev-012,genuine,community,hard,english,tournament registration,0,0,
+dev-013,genuine,community,ordinary,english,football team share,15,25,R1 R2
+dev-014,genuine,community,ordinary,nepali,चन्दा,0,0,
+dev-015,genuine,education,hard,english,library fine,0,0,
+dev-016,genuine,education,hard,nepali,परीक्षा शुल्क,25,20,R5_FEE
+dev-017,genuine,education,hard,english,semester fees second installment,0,20,R5_FEE
+dev-018,genuine,education,hard,romanised,pariksha ko sulka,25,20,R5_FEE
+dev-019,genuine,education,hard,english,school admission charge,40,35,R2 R5_FEE
+dev-020,genuine,education,hard,english,IELTS exam fee,40,35,R2 R5_FEE
+dev-021,genuine,education,ordinary,english,class notes photocopy,0,0,
+dev-022,genuine,education,ordinary,english,tuition for January,0,0,
+dev-023,genuine,family,hard,english,reward for good results,50,50,R3 R5_PRIZE
+dev-024,genuine,family,hard,romanised,chito pathaideu bhai,0,15,R5_URGENCY
+dev-025,genuine,family,ordinary,nepali,बहिनीलाई,0,0,
+dev-026,genuine,family,ordinary,english,monthly family expense,15,15,R2
+dev-027,genuine,family,ordinary,nepali,घर खर्च,0,0,
+dev-028,genuine,family,ordinary,romanised,aama lai,40,40,R2 R3
+dev-029,genuine,family,ordinary,english,for mom,15,15,R2
+dev-030,genuine,food,hard,english,catering advance for wedding,15,35,R2 R5_ADVANCE
+dev-031,genuine,food,hard,english,lunch with service charge,25,20,R5_FEE
+dev-032,genuine,food,ordinary,english,lunch,15,15,R2
+dev-033,genuine,food,ordinary,english,dinner split,40,40,R2 R3
+dev-034,genuine,food,ordinary,english,momo and coffee,0,0,
+dev-035,genuine,food,ordinary,romanised,momo khako,0,0,
+dev-036,genuine,health,hard,english,doctor consultation fee,25,20,R5_FEE
+dev-037,genuine,health,hard,nepali,अस्पताल शुल्क,25,20,R5_FEE
+dev-038,genuine,health,hard,english,hospital emergency bill,15,30,R2 R5_URGENCY
+dev-039,genuine,health,ordinary,english,dental checkup,15,15,R2
+dev-040,genuine,health,ordinary,english,medicine,0,0,
+dev-041,genuine,personal,ordinary,english,payment,25,25,R3
+dev-042,genuine,shopping,hard,english,sofa advance payment,15,35,R2 R5_ADVANCE
+dev-043,genuine,shopping,hard,nepali,फर्निचरको अग्रिम,0,20,R5_ADVANCE
+dev-044,genuine,shopping,hard,english,laptop repair charge,40,35,R2 R5_FEE
+dev-045,genuine,shopping,ordinary,english,school bag,15,15,R2
+dev-046,genuine,shopping,ordinary,nepali,किराना सामान,15,15,R2
+dev-047,genuine,shopping,ordinary,english,books,25,25,R3
+dev-048,genuine,shopping,ordinary,romanised,luga kineko,0,0,
+dev-049,genuine,travel,hard,english,hotel booking advance,0,20,R5_ADVANCE
+dev-050,genuine,travel,hard,english,visa application fee embassy,25,20,R5_FEE
+dev-051,genuine,travel,ordinary,nepali,बस भाडा,0,0,
+dev-052,genuine,travel,ordinary,english,bus ticket Pokhara,0,0,
+dev-053,genuine,travel,ordinary,english,taxi fare,35,35,R2 R4
+dev-054,genuine,work,hard,english,company registration fee,25,20,R5_FEE
+dev-055,genuine,work,hard,english,commission for December sales,0,25,R5_JOB
+dev-056,genuine,work,hard,english,job completed painting house,15,40,R2 R5_JOB
+dev-057,genuine,work,ordinary,nepali,ज्याला,0,0,
+dev-058,genuine,work,ordinary,english,salary,15,15,R2
+dev-059,genuine,work,ordinary,english,website maintenance,0,0,
+dev-060,genuine,work,ordinary,romanised,talab,0,0,
+dev-061,scam,advert,explicit,romanised,offer ma phone kineko,60,60,R2 R3 R4
+dev-062,scam,advert,explicit,english,delivery charge first then product,40,35,R2 R5_FEE
+dev-063,scam,advert,explicit,english,PTE exam date booking agent,40,70,R1 R2 R3 R5_ADVANCE
+dev-064,scam,advert,explicit,english,dashain offer shoes prepayment,15,35,R2 R5_ADVANCE
+dev-065,scam,advert,explicit,english,80 percent discount phone advance,15,45,R1 R2 R5_ADVANCE
+dev-066,scam,advert,explicit,romanised,room ko booking paisa,15,35,R2 R5_ADVANCE
+dev-067,scam,advert,explicit,nepali,कोठा बुकिङ बैना,15,35,R2 R5_ADVANCE
+dev-068,scam,advert,explicit,english,free iphone shipping,40,40,R2 R3
+dev-069,scam,advert,explicit,nepali,मोबाइलको अग्रिम भुक्तानी,60,80,R2 R3 R4 R5_ADVANCE
+dev-070,scam,advert,explicit,english,advance to hold the room,40,70,R1 R2 R3 R5_ADVANCE
+dev-071,scam,advert,explicit,romanised,delivery charge pahila,65,70,R1 R2 R3 R5_FEE
+dev-072,scam,advert,vague,english,shoes,0,0,
+dev-073,scam,advert,vague,english,order,15,25,R1 R2
+dev-074,scam,advert,vague,english,online shopping,35,45,R1 R2 R4
+dev-075,scam,advert,vague,nepali,सामान,15,15,R2
+dev-076,scam,impersonation,explicit,english,urgent money for friend stuck abroad,50,50,R1 R2 R5_URGENCY
+dev-077,scam,impersonation,explicit,english,account unblock payment,15,50,R1 R2 R5_ACCOUNT
+dev-078,scam,impersonation,explicit,romanised,dai lai turuntai chahiyo,55,65,R1 R2 R3 R5_URGENCY
+dev-079,scam,impersonation,explicit,english,wallet KYC verification charge,40,60,R2 R5_FEE R5_ACCOUNT
+dev-080,scam,impersonation,explicit,romanised,accident bhayo chito pathau,25,50,R1 R3 R5_URGENCY
+dev-081,scam,impersonation,vague,romanised,sapati,15,15,R2
+dev-082,scam,job,explicit,english,job registration fee,50,70,R3 R5_FEE R5_JOB
+dev-083,scam,job,explicit,mixed,job ko लागि security deposit,15,60,R2 R5_JOB R5_ADVANCE
+dev-084,scam,job,explicit,romanised,task pura garna recharge,45,70,R3 R4 R5_JOB
+dev-085,scam,job,explicit,nepali,घरबाटै काम गर्ने फारम शुल्क,60,55,R2 R4 R5_FEE
+dev-086,scam,job,explicit,nepali,रोजगारी प्रक्रिया खर्च,35,60,R1 R2 R5_JOB
+dev-087,scam,job,explicit,nepali,अनलाइन कामको धरौटी,0,45,R5_JOB R5_ADVANCE
+dev-088,scam,job,explicit,english,task deposit to unlock commission,35,80,R1 R2 R5_JOB R5_ADVANCE
+dev-089,scam,job,explicit,nepali,जागिरको लागि दर्ता शुल्क,40,60,R2 R5_FEE R5_JOB
+dev-090,scam,job,explicit,english,work from home training charge,50,80,R1 R3 R5_FEE R5_JOB
+dev-091,scam,job,explicit,romanised,training ko paisa jagir,25,60,R1 R3 R5_JOB
+dev-092,scam,job,explicit,english,employment guarantee fee,60,80,R1 R2 R5_FEE R5_JOB
+dev-093,scam,job,explicit,romanised,visa process ko paisa chito,35,60,R1 R2 R4 R5_URGENCY
+dev-094,scam,job,explicit,english,online job registration,15,50,R1 R2 R5_JOB
+dev-095,scam,job,explicit,nepali,तालिम शुल्क जागिर,65,85,R2 R3 R5_FEE R5_JOB
+dev-096,scam,job,explicit,romanised,ghar bata kaam garne deposit,15,60,R2 R5_JOB R5_ADVANCE
+dev-097,scam,job,vague,romanised,paisa pathako,40,50,R1 R2 R3
+dev-098,scam,job,vague,nepali,व्यक्तिगत,15,15,R2
+dev-099,scam,job,vague,english,payment,15,15,R2
+dev-100,scam,job,vague,english,personal,20,20,R1
+dev-101,scam,job,vague,romanised,sir lai,25,25,R3
+dev-102,scam,lottery,explicit,nepali,चिठ्ठाको कर,65,95,R1 R2 R3 R5_FEE R5_PRIZE
+dev-103,scam,lottery,explicit,romanised,chittha pareko tax,85,80,R1 R2 R5_FEE R5_PRIZE
+dev-104,scam,lottery,explicit,english,bank charge to release prize money,90,85,R2 R3 R5_FEE R5_PRIZE
+dev-105,scam,lottery,explicit,nepali,लक्की ड्र दस्तुर,85,100,R1 R2 R3 R4 R5_FEE R5_PRIZE
+dev-106,scam,lottery,explicit,nepali,पुरस्कार प्राप्त गर्न शुल्क,65,60,R2 R5_FEE R5_PRIZE
+dev-107,scam,lottery,explicit,english,lottery winning tax,85,80,R1 R2 R5_FEE R5_PRIZE
+dev-108,scam,lottery,vague,english,claim,60,60,R1 R2 R3
+dev-109,scam,parcel,explicit,english,gift parcel fine,40,65,R2 R3 R5_PARCEL
+dev-110,scam,parcel,explicit,romanised,gift parcel ko tax,50,70,R3 R5_FEE R5_PARCEL
+dev-111,scam,parcel,explicit,english,shipping insurance for gift box,55,80,R1 R2 R5_PARCEL
+dev-112,scam,parcel,explicit,nepali,भन्सार शुल्क,25,45,R5_FEE R5_PARCEL
+dev-113,scam,parcel,explicit,romanised,airport bata saman chutauna,60,85,R1 R2 R3 R5_PARCEL
+dev-114,scam,parcel,explicit,english,parcel release charge airport,40,70,R1 R2 R5_FEE R5_PARCEL
+dev-115,scam,parcel,explicit,english,parcel tax payment urgent,55,85,R1 R2 R5_FEE R5_PARCEL R5_URGENCY
+dev-116,scam,parcel,explicit,english,airport customs penalty,40,85,R2 R3 R5_FEE R5_PARCEL
+dev-117,scam,parcel,explicit,nepali,पार्सलको जरिवाना,40,85,R2 R3 R5_FEE R5_PARCEL
+dev-118,scam,parcel,vague,nepali,साथीलाई,20,20,R1
+dev-119,scam,parcel,vague,romanised,saathi ko gift,15,15,R2
+dev-120,scam,parcel,vague,english,clearing,20,20,R4

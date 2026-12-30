@@ -1,0 +1,998 @@
+{
+  "split": "evaluation",
+  "dataset_sha256": "edb8b34f1fb326401e8da9e5e9a1938d608e33297a262e40efa741cb97cf91ed",
+  "baseline": {
+    "warning_or_higher": {
+      "scams_caught": 36,
+      "scams": 60,
+      "recall": 0.6,
+      "recall_95ci": [
+        0.474,
+        0.714
+      ],
+      "false_alarms": 12,
+      "genuine": 60,
+      "false_alarm_rate": 0.2,
+      "false_alarm_95ci": [
+        0.118,
+        0.318
+      ]
+    },
+    "mandatory_delay": {
+      "scams_caught": 2,
+      "scams": 60,
+      "recall": 0.033,
+      "recall_95ci": [
+        0.009,
+        0.114
+      ],
+      "false_alarms": 1,
+      "genuine": 60,
+      "false_alarm_rate": 0.017,
+      "false_alarm_95ci": [
+        0.003,
+        0.089
+      ]
+    },
+    "warning_recall_weighted_by_police_mix": 0.577,
+    "comparisons_at_warning": {
+      "keywords only (any match)": {
+        "scams_caught": 17,
+        "scams": 60,
+        "recall": 0.283,
+        "recall_95ci": [
+          0.185,
+          0.408
+        ],
+        "false_alarms": 20,
+        "genuine": 60,
+        "false_alarm_rate": 0.333,
+        "false_alarm_95ci": [
+          0.227,
+          0.459
+        ]
+      },
+      "no keywords": {
+        "scams_caught": 27,
+        "scams": 60,
+        "recall": 0.45,
+        "recall_95ci": [
+          0.331,
+          0.575
+        ],
+        "false_alarms": 8,
+        "genuine": 60,
+        "false_alarm_rate": 0.133,
+        "false_alarm_95ci": [
+          0.069,
+          0.242
+        ]
+      },
+      "without R1 account age": {
+        "scams_caught": 35,
+        "scams": 60,
+        "recall": 0.583,
+        "recall_95ci": [
+          0.457,
+          0.699
+        ],
+        "false_alarms": 10,
+        "genuine": 60,
+        "false_alarm_rate": 0.167,
+        "false_alarm_95ci": [
+          0.093,
+          0.28
+        ]
+      },
+      "without R2 first payment": {
+        "scams_caught": 14,
+        "scams": 60,
+        "recall": 0.233,
+        "recall_95ci": [
+          0.144,
+          0.354
+        ],
+        "false_alarms": 7,
+        "genuine": 60,
+        "false_alarm_rate": 0.117,
+        "false_alarm_95ci": [
+          0.058,
+          0.222
+        ]
+      },
+      "without R3 unusual amount": {
+        "scams_caught": 15,
+        "scams": 60,
+        "recall": 0.25,
+        "recall_95ci": [
+          0.158,
+          0.372
+        ],
+        "false_alarms": 6,
+        "genuine": 60,
+        "false_alarm_rate": 0.1,
+        "false_alarm_95ci": [
+          0.047,
+          0.201
+        ]
+      },
+      "without R4 velocity": {
+        "scams_caught": 35,
+        "scams": 60,
+        "recall": 0.583,
+        "recall_95ci": [
+          0.457,
+          0.699
+        ],
+        "false_alarms": 11,
+        "genuine": 60,
+        "false_alarm_rate": 0.183,
+        "false_alarm_95ci": [
+          0.106,
+          0.299
+        ]
+      }
+    },
+    "thresholds": {
+      "20": {
+        "scams_caught": 48,
+        "scams": 60,
+        "recall": 0.8,
+        "recall_95ci": [
+          0.682,
+          0.882
+        ],
+        "false_alarms": 25,
+        "genuine": 60,
+        "false_alarm_rate": 0.417,
+        "false_alarm_95ci": [
+          0.301,
+          0.543
+        ]
+      },
+      "25": {
+        "scams_caught": 48,
+        "scams": 60,
+        "recall": 0.8,
+        "recall_95ci": [
+          0.682,
+          0.882
+        ],
+        "false_alarms": 24,
+        "genuine": 60,
+        "false_alarm_rate": 0.4,
+        "false_alarm_95ci": [
+          0.286,
+          0.526
+        ]
+      },
+      "30": {
+        "scams_caught": 48,
+        "scams": 60,
+        "recall": 0.8,
+        "recall_95ci": [
+          0.682,
+          0.882
+        ],
+        "false_alarms": 13,
+        "genuine": 60,
+        "false_alarm_rate": 0.217,
+        "false_alarm_95ci": [
+          0.131,
+          0.336
+        ]
+      },
+      "35": {
+        "scams_caught": 46,
+        "scams": 60,
+        "recall": 0.767,
+        "recall_95ci": [
+          0.646,
+          0.856
+        ],
+        "false_alarms": 13,
+        "genuine": 60,
+        "false_alarm_rate": 0.217,
+        "false_alarm_95ci": [
+          0.131,
+          0.336
+        ]
+      },
+      "40": {
+        "scams_caught": 36,
+        "scams": 60,
+        "recall": 0.6,
+        "recall_95ci": [
+          0.474,
+          0.714
+        ],
+        "false_alarms": 12,
+        "genuine": 60,
+        "false_alarm_rate": 0.2,
+        "false_alarm_95ci": [
+          0.118,
+          0.318
+        ]
+      },
+      "45": {
+        "scams_caught": 14,
+        "scams": 60,
+        "recall": 0.233,
+        "recall_95ci": [
+          0.144,
+          0.354
+        ],
+        "false_alarms": 7,
+        "genuine": 60,
+        "false_alarm_rate": 0.117,
+        "false_alarm_95ci": [
+          0.058,
+          0.222
+        ]
+      },
+      "50": {
+        "scams_caught": 13,
+        "scams": 60,
+        "recall": 0.217,
+        "recall_95ci": [
+          0.131,
+          0.336
+        ],
+        "false_alarms": 6,
+        "genuine": 60,
+        "false_alarm_rate": 0.1,
+        "false_alarm_95ci": [
+          0.047,
+          0.201
+        ]
+      },
+      "55": {
+        "scams_caught": 13,
+        "scams": 60,
+        "recall": 0.217,
+        "recall_95ci": [
+          0.131,
+          0.336
+        ],
+        "false_alarms": 5,
+        "genuine": 60,
+        "false_alarm_rate": 0.083,
+        "false_alarm_95ci": [
+          0.036,
+          0.181
+        ]
+      },
+      "60": {
+        "scams_caught": 10,
+        "scams": 60,
+        "recall": 0.167,
+        "recall_95ci": [
+          0.093,
+          0.28
+        ],
+        "false_alarms": 3,
+        "genuine": 60,
+        "false_alarm_rate": 0.05,
+        "false_alarm_95ci": [
+          0.017,
+          0.137
+        ]
+      },
+      "65": {
+        "scams_caught": 6,
+        "scams": 60,
+        "recall": 0.1,
+        "recall_95ci": [
+          0.047,
+          0.201
+        ],
+        "false_alarms": 2,
+        "genuine": 60,
+        "false_alarm_rate": 0.033,
+        "false_alarm_95ci": [
+          0.009,
+          0.114
+        ]
+      },
+      "70": {
+        "scams_caught": 2,
+        "scams": 60,
+        "recall": 0.033,
+        "recall_95ci": [
+          0.009,
+          0.114
+        ],
+        "false_alarms": 1,
+        "genuine": 60,
+        "false_alarm_rate": 0.017,
+        "false_alarm_95ci": [
+          0.003,
+          0.089
+        ]
+      },
+      "75": {
+        "scams_caught": 2,
+        "scams": 60,
+        "recall": 0.033,
+        "recall_95ci": [
+          0.009,
+          0.114
+        ],
+        "false_alarms": 0,
+        "genuine": 60,
+        "false_alarm_rate": 0.0,
+        "false_alarm_95ci": [
+          0,
+          0.06
+        ]
+      },
+      "80": {
+        "scams_caught": 2,
+        "scams": 60,
+        "recall": 0.033,
+        "recall_95ci": [
+          0.009,
+          0.114
+        ],
+        "false_alarms": 0,
+        "genuine": 60,
+        "false_alarm_rate": 0.0,
+        "false_alarm_95ci": [
+          0,
+          0.06
+        ]
+      },
+      "85": {
+        "scams_caught": 2,
+        "scams": 60,
+        "recall": 0.033,
+        "recall_95ci": [
+          0.009,
+          0.114
+        ],
+        "false_alarms": 0,
+        "genuine": 60,
+        "false_alarm_rate": 0.0,
+        "false_alarm_95ci": [
+          0,
+          0.06
+        ]
+      },
+      "90": {
+        "scams_caught": 1,
+        "scams": 60,
+        "recall": 0.017,
+        "recall_95ci": [
+          0.003,
+          0.089
+        ],
+        "false_alarms": 0,
+        "genuine": 60,
+        "false_alarm_rate": 0.0,
+        "false_alarm_95ci": [
+          0,
+          0.06
+        ]
+      }
+    },
+    "by_category": {
+      "scam/advert": [
+        6,
+        15
+      ],
+      "scam/impersonation": [
+        3,
+        6
+      ],
+      "scam/job": [
+        12,
+        20
+      ],
+      "scam/lottery": [
+        5,
+        7
+      ],
+      "scam/parcel": [
+        10,
+        12
+      ],
+      "genuine/bills": [
+        1,
+        9
+      ],
+      "genuine/community": [
+        2,
+        4
+      ],
+      "genuine/education": [
+        2,
+        9
+      ],
+      "genuine/family": [
+        2,
+        7
+      ],
+      "genuine/food": [
+        2,
+        6
+      ],
+      "genuine/health": [
+        0,
+        5
+      ],
+      "genuine/shopping": [
+        0,
+        7
+      ],
+      "genuine/travel": [
+        1,
+        5
+      ],
+      "genuine/work": [
+        2,
+        8
+      ]
+    },
+    "by_language": {
+      "scam/english": [
+        16,
+        28
+      ],
+      "scam/mixed": [
+        3,
+        4
+      ],
+      "scam/nepali": [
+        6,
+        11
+      ],
+      "scam/romanised": [
+        11,
+        17
+      ],
+      "genuine/english": [
+        8,
+        28
+      ],
+      "genuine/nepali": [
+        2,
+        14
+      ],
+      "genuine/romanised": [
+        2,
+        18
+      ]
+    },
+    "by_style": {
+      "scam/explicit": [
+        29,
+        44
+      ],
+      "scam/vague": [
+        7,
+        16
+      ],
+      "genuine/hard": [
+        8,
+        26
+      ],
+      "genuine/ordinary": [
+        4,
+        34
+      ]
+    },
+    "redraws_at_warning": {
+      "recall": {
+        "mean": 0.503,
+        "middle_95_percent": [
+          0.383,
+          0.617
+        ]
+      },
+      "false_alarm_rate": {
+        "mean": 0.165,
+        "middle_95_percent": [
+          0.083,
+          0.25
+        ]
+      }
+    }
+  },
+  "current": {
+    "warning_or_higher": {
+      "scams_caught": 47,
+      "scams": 60,
+      "recall": 0.783,
+      "recall_95ci": [
+        0.664,
+        0.869
+      ],
+      "false_alarms": 11,
+      "genuine": 60,
+      "false_alarm_rate": 0.183,
+      "false_alarm_95ci": [
+        0.106,
+        0.299
+      ]
+    },
+    "mandatory_delay": {
+      "scams_caught": 21,
+      "scams": 60,
+      "recall": 0.35,
+      "recall_95ci": [
+        0.242,
+        0.476
+      ],
+      "false_alarms": 1,
+      "genuine": 60,
+      "false_alarm_rate": 0.017,
+      "false_alarm_95ci": [
+        0.003,
+        0.089
+      ]
+    },
+    "warning_recall_weighted_by_police_mix": 0.787,
+    "comparisons_at_warning": {
+      "keywords only (any match)": {
+        "scams_caught": 42,
+        "scams": 60,
+        "recall": 0.7,
+        "recall_95ci": [
+          0.575,
+          0.801
+        ],
+        "false_alarms": 26,
+        "genuine": 60,
+        "false_alarm_rate": 0.433,
+        "false_alarm_95ci": [
+          0.316,
+          0.559
+        ]
+      },
+      "no keywords": {
+        "scams_caught": 28,
+        "scams": 60,
+        "recall": 0.467,
+        "recall_95ci": [
+          0.346,
+          0.591
+        ],
+        "false_alarms": 8,
+        "genuine": 60,
+        "false_alarm_rate": 0.133,
+        "false_alarm_95ci": [
+          0.069,
+          0.242
+        ]
+      },
+      "without R1 account age": {
+        "scams_caught": 43,
+        "scams": 60,
+        "recall": 0.717,
+        "recall_95ci": [
+          0.592,
+          0.815
+        ],
+        "false_alarms": 8,
+        "genuine": 60,
+        "false_alarm_rate": 0.133,
+        "false_alarm_95ci": [
+          0.069,
+          0.242
+        ]
+      },
+      "without R2 first payment": {
+        "scams_caught": 36,
+        "scams": 60,
+        "recall": 0.6,
+        "recall_95ci": [
+          0.474,
+          0.714
+        ],
+        "false_alarms": 8,
+        "genuine": 60,
+        "false_alarm_rate": 0.133,
+        "false_alarm_95ci": [
+          0.069,
+          0.242
+        ]
+      },
+      "without R3 unusual amount": {
+        "scams_caught": 38,
+        "scams": 60,
+        "recall": 0.633,
+        "recall_95ci": [
+          0.507,
+          0.744
+        ],
+        "false_alarms": 6,
+        "genuine": 60,
+        "false_alarm_rate": 0.1,
+        "false_alarm_95ci": [
+          0.047,
+          0.201
+        ]
+      },
+      "without R4 velocity": {
+        "scams_caught": 46,
+        "scams": 60,
+        "recall": 0.767,
+        "recall_95ci": [
+          0.646,
+          0.856
+        ],
+        "false_alarms": 10,
+        "genuine": 60,
+        "false_alarm_rate": 0.167,
+        "false_alarm_95ci": [
+          0.093,
+          0.28
+        ]
+      }
+    },
+    "thresholds": {
+      "20": {
+        "scams_caught": 56,
+        "scams": 60,
+        "recall": 0.933,
+        "recall_95ci": [
+          0.841,
+          0.974
+        ],
+        "false_alarms": 30,
+        "genuine": 60,
+        "false_alarm_rate": 0.5,
+        "false_alarm_95ci": [
+          0.377,
+          0.623
+        ]
+      },
+      "25": {
+        "scams_caught": 56,
+        "scams": 60,
+        "recall": 0.933,
+        "recall_95ci": [
+          0.841,
+          0.974
+        ],
+        "false_alarms": 19,
+        "genuine": 60,
+        "false_alarm_rate": 0.317,
+        "false_alarm_95ci": [
+          0.213,
+          0.442
+        ]
+      },
+      "30": {
+        "scams_caught": 56,
+        "scams": 60,
+        "recall": 0.933,
+        "recall_95ci": [
+          0.841,
+          0.974
+        ],
+        "false_alarms": 15,
+        "genuine": 60,
+        "false_alarm_rate": 0.25,
+        "false_alarm_95ci": [
+          0.158,
+          0.372
+        ]
+      },
+      "35": {
+        "scams_caught": 55,
+        "scams": 60,
+        "recall": 0.917,
+        "recall_95ci": [
+          0.819,
+          0.964
+        ],
+        "false_alarms": 15,
+        "genuine": 60,
+        "false_alarm_rate": 0.25,
+        "false_alarm_95ci": [
+          0.158,
+          0.372
+        ]
+      },
+      "40": {
+        "scams_caught": 47,
+        "scams": 60,
+        "recall": 0.783,
+        "recall_95ci": [
+          0.664,
+          0.869
+        ],
+        "false_alarms": 11,
+        "genuine": 60,
+        "false_alarm_rate": 0.183,
+        "false_alarm_95ci": [
+          0.106,
+          0.299
+        ]
+      },
+      "45": {
+        "scams_caught": 40,
+        "scams": 60,
+        "recall": 0.667,
+        "recall_95ci": [
+          0.541,
+          0.773
+        ],
+        "false_alarms": 8,
+        "genuine": 60,
+        "false_alarm_rate": 0.133,
+        "false_alarm_95ci": [
+          0.069,
+          0.242
+        ]
+      },
+      "50": {
+        "scams_caught": 37,
+        "scams": 60,
+        "recall": 0.617,
+        "recall_95ci": [
+          0.49,
+          0.729
+        ],
+        "false_alarms": 7,
+        "genuine": 60,
+        "false_alarm_rate": 0.117,
+        "false_alarm_95ci": [
+          0.058,
+          0.222
+        ]
+      },
+      "55": {
+        "scams_caught": 36,
+        "scams": 60,
+        "recall": 0.6,
+        "recall_95ci": [
+          0.474,
+          0.714
+        ],
+        "false_alarms": 7,
+        "genuine": 60,
+        "false_alarm_rate": 0.117,
+        "false_alarm_95ci": [
+          0.058,
+          0.222
+        ]
+      },
+      "60": {
+        "scams_caught": 34,
+        "scams": 60,
+        "recall": 0.567,
+        "recall_95ci": [
+          0.441,
+          0.684
+        ],
+        "false_alarms": 3,
+        "genuine": 60,
+        "false_alarm_rate": 0.05,
+        "false_alarm_95ci": [
+          0.017,
+          0.137
+        ]
+      },
+      "65": {
+        "scams_caught": 24,
+        "scams": 60,
+        "recall": 0.4,
+        "recall_95ci": [
+          0.286,
+          0.526
+        ],
+        "false_alarms": 2,
+        "genuine": 60,
+        "false_alarm_rate": 0.033,
+        "false_alarm_95ci": [
+          0.009,
+          0.114
+        ]
+      },
+      "70": {
+        "scams_caught": 21,
+        "scams": 60,
+        "recall": 0.35,
+        "recall_95ci": [
+          0.242,
+          0.476
+        ],
+        "false_alarms": 1,
+        "genuine": 60,
+        "false_alarm_rate": 0.017,
+        "false_alarm_95ci": [
+          0.003,
+          0.089
+        ]
+      },
+      "75": {
+        "scams_caught": 16,
+        "scams": 60,
+        "recall": 0.267,
+        "recall_95ci": [
+          0.171,
+          0.39
+        ],
+        "false_alarms": 0,
+        "genuine": 60,
+        "false_alarm_rate": 0.0,
+        "false_alarm_95ci": [
+          0,
+          0.06
+        ]
+      },
+      "80": {
+        "scams_caught": 13,
+        "scams": 60,
+        "recall": 0.217,
+        "recall_95ci": [
+          0.131,
+          0.336
+        ],
+        "false_alarms": 0,
+        "genuine": 60,
+        "false_alarm_rate": 0.0,
+        "false_alarm_95ci": [
+          0,
+          0.06
+        ]
+      },
+      "85": {
+        "scams_caught": 10,
+        "scams": 60,
+        "recall": 0.167,
+        "recall_95ci": [
+          0.093,
+          0.28
+        ],
+        "false_alarms": 0,
+        "genuine": 60,
+        "false_alarm_rate": 0.0,
+        "false_alarm_95ci": [
+          0,
+          0.06
+        ]
+      },
+      "90": {
+        "scams_caught": 5,
+        "scams": 60,
+        "recall": 0.083,
+        "recall_95ci": [
+          0.036,
+          0.181
+        ],
+        "false_alarms": 0,
+        "genuine": 60,
+        "false_alarm_rate": 0.0,
+        "false_alarm_95ci": [
+          0,
+          0.06
+        ]
+      }
+    },
+    "by_category": {
+      "scam/advert": [
+        9,
+        15
+      ],
+      "scam/impersonation": [
+        3,
+        6
+      ],
+      "scam/job": [
+        17,
+        20
+      ],
+      "scam/lottery": [
+        6,
+        7
+      ],
+      "scam/parcel": [
+        12,
+        12
+      ],
+      "genuine/bills": [
+        1,
+        9
+      ],
+      "genuine/community": [
+        2,
+        4
+      ],
+      "genuine/education": [
+        2,
+        9
+      ],
+      "genuine/family": [
+        2,
+        7
+      ],
+      "genuine/food": [
+        1,
+        6
+      ],
+      "genuine/health": [
+        0,
+        5
+      ],
+      "genuine/shopping": [
+        0,
+        7
+      ],
+      "genuine/travel": [
+        1,
+        5
+      ],
+      "genuine/work": [
+        2,
+        8
+      ]
+    },
+    "by_language": {
+      "scam/english": [
+        21,
+        28
+      ],
+      "scam/mixed": [
+        4,
+        4
+      ],
+      "scam/nepali": [
+        8,
+        11
+      ],
+      "scam/romanised": [
+        14,
+        17
+      ],
+      "genuine/english": [
+        7,
+        28
+      ],
+      "genuine/nepali": [
+        2,
+        14
+      ],
+      "genuine/romanised": [
+        2,
+        18
+      ]
+    },
+    "by_style": {
+      "scam/explicit": [
+        39,
+        44
+      ],
+      "scam/vague": [
+        8,
+        16
+      ],
+      "genuine/hard": [
+        7,
+        26
+      ],
+      "genuine/ordinary": [
+        4,
+        34
+      ]
+    },
+    "redraws_at_warning": {
+      "recall": {
+        "mean": 0.748,
+        "middle_95_percent": [
+          0.633,
+          0.85
+        ]
+      },
+      "false_alarm_rate": {
+        "mean": 0.133,
+        "middle_95_percent": [
+          0.05,
+          0.217
+        ]
+      }
+    }
+  }
+}
