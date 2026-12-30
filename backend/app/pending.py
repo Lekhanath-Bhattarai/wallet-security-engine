@@ -61,6 +61,7 @@ def get_pending_payments(db, user_id, *, now_ms=None):
             ),
 
             "expires_at_ms": row["expires_at_ms"],
+            "expires_in_ms": row["expires_at_ms"] - now_ms,
         })
 
     return payments

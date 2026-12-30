@@ -131,6 +131,7 @@ def test_pending_payment_recovery(client, accounts):
     assert recovered["risk_level"] == "high"
     assert recovered["delay_seconds"] == 15
     assert 0 <= recovered["remaining_ms"] <= 15000
+    assert 270000 < recovered["expires_in_ms"] <= 300000
     assert recovered["amount_paisa"] == 100000
 
 
