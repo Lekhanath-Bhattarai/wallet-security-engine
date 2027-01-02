@@ -81,3 +81,37 @@ The 40 and 70 thresholds were not changed.
 - 11 of 60 genuine payments (18.3%) still receive a warning.
 - The results measure detection only. They do not show whether a warning or
   delay changes what a person decides.
+
+## Speed and delay enforcement (RQ3)
+
+**Method.** Two servers ran on one Windows 10 laptop, each with its own
+temporary database. The baseline called `transfer_money` directly, as the
+original wallet did. The secured server was the current application. The same
+1,000 low-risk payments went to both, one at a time and in random order within
+each pair. The time is measured from sending the request to receiving the reply.
+
+| | Baseline | With security engine |
+|---|---:|---:|
+| Median | 11.96 ms | 13.20 ms |
+| 95% of payments within | 16.30 ms | 18.35 ms |
+| 99% of payments within | 22.78 ms | 24.13 ms |
+
+The median extra time per payment was **1.15 ms** (95% interval 1.09-1.22 ms).
+A second full run gave 1.14 ms. High-risk payments reached the warning in a
+median of 13.55 ms (200 payments).
+
+**Delay enforcement.** 20 high-risk payments were sent, and confirmation was
+tried directly on the server at 0, 7 and 14 seconds, bypassing the screen. All
+60 early attempts were refused, no balance changed before the wait ended, and
+all 20 payments could be confirmed after 15 seconds.
+
+**Friction for genuine payments.** In the evaluation half, 49 of 60 genuine
+payments were not interrupted, 10 needed an extra confirmation, and 1 had the
+15-second wait.
+
+**Limits.** One laptop, one payment at a time, a small local database and no
+internet delay. These figures show the cost of the security check, not the
+speed of a real payment service under load.
+
+Reproduce with `python -m experiments.latency` (about one minute). Times vary
+slightly between runs.

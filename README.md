@@ -13,7 +13,7 @@
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
 
 ![Version](https://img.shields.io/badge/Release-v0.1.0--baseline-2563eb)
-![Tests](https://img.shields.io/badge/Baseline%20Tests-42%20Passed-success)
+![Tests](https://img.shields.io/badge/Tests-163%20Passed-success)
 ![Status](https://img.shields.io/badge/Status-In%20Development-orange)
 ![Environment](https://img.shields.io/badge/Environment-Simulation-grey)
 
@@ -27,6 +27,7 @@ fraud in digital wallets.
 [Architecture](#architecture) •
 [Getting Started](#getting-started) •
 [Testing](#testing) •
+[Evaluation](#evaluation) •
 [Roadmap](#development-roadmap)
 
 </div>
@@ -54,7 +55,34 @@ digital wallet simulation using synthetic data.
 - Transaction history
 - REST API with interactive documentation
 - Responsive React interface
+- Rule-based risk score (0-100) for every payment, with reasons shown
+- Scam keyword checks in English, romanised Nepali and Nepali script
+- Warning and confirmation for medium-risk payments
+- Mandatory 15-second delay for high-risk payments, enforced by the server
+- Security Centre with assessment history and pending payment recovery
 - Automated backend testing
+
+## How the Security Engine Works
+
+Each payment is checked against five rules:
+
+| Rule | Checks | Points |
+|:-----|:-------|-------:|
+| R1 | Age of the recipient account | 10, 20 or 40 |
+| R2 | First payment to this recipient | 15 |
+| R3 | Amount above three times the sender's recent average | 25 |
+| R4 | Several payments within 60 minutes | 20 |
+| R5 | Scam-related words in the remarks | 15 to 25 per category |
+
+The points are added together, up to 100:
+
+| Score | Level | What happens |
+|:------|:------|:-------------|
+| 0-39 | Low | The payment completes immediately |
+| 40-69 | Medium | A warning is shown and the user must confirm |
+| 70-100 | High | A warning is shown and confirmation is blocked for 15 seconds |
+
+Unconfirmed payments expire after five minutes.
 
 ## Application Preview
 
@@ -76,8 +104,8 @@ digital wallet simulation using synthetic data.
 
 ## Architecture
 
-The current baseline implementation separates the
-presentation, application and data layers.
+The application separates the presentation, application,
+security and data layers.
 
 ```mermaid
 flowchart TD
@@ -85,16 +113,22 @@ flowchart TD
     B --> C[Authentication Service]
     B --> D[Wallet Service]
     C --> E[(SQLite)]
+    B --> F[Payment Service]
+    F --> G[Rule-Based Security Engine]
+    F --> D
+    F --> H[Security Audit Log]
     D --> E
+    F --> E
+    H --> E
 
     style A fill:#164e63,color:#fff
     style B fill:#17634f,color:#fff
+    style G fill:#9a3412,color:#fff
     style E fill:#334155,color:#fff
 ```
 
-The rule-based security engine will be developed as an
-independent component and integrated into the transaction
-processing flow during the next development phase.
+The security engine is an independent component with no
+access to the database or the web framework.
 
 ## Technology Stack
 
@@ -113,28 +147,18 @@ processing flow during the next development phase.
 ```text
 wallet-security-engine/
 │
+├── engine/          Risk rules, points and thresholds
 ├── backend/
-│   ├── app/
-│   │   ├── main.py
-│   │   ├── database.py
-│   │   ├── auth.py
-│   │   ├── wallet.py
-│   │   └── seed.py
-│   └── tests/
-│
-├── frontend/
-│   ├── src/
-│   ├── public/
-│   └── package.json
-│
+│   ├── app/         API, wallet, payments and audit log
+│   └── tests/       Automated tests
+├── frontend/        React interface
+├── datasets/        Synthetic payments and their generator
+├── experiments/     Detection and speed experiments
+├── results/         Recorded experiment output
+├── docs/            Dataset and evaluation documentation
 ├── requirements.txt
-├── .gitignore
 └── README.md
 ```
-
-Additional modules for risk assessment, synthetic datasets
-and experimental evaluation will be introduced as the
-research progresses.
 
 ## Getting Started
 
@@ -200,21 +224,46 @@ repository root:
 python -m pytest backend/tests -v
 ```
 
-### Baseline Test Results
+### Test Results
 
 | Component | Tests Passed |
 |:----------|-------------:|
-| API health check | 1 |
+| Risk engine | 44 |
+| Payment metadata | 21 |
+| Payments and delay | 20 |
+| API integration | 22 |
+| Wallet operations | 12 |
+| Security audit log | 10 |
+| Security Centre data | 9 |
 | Database integrity | 8 |
 | Authentication | 8 |
-| Wallet operations | 12 |
-| API integration | 10 |
+| Evaluation | 5 |
 | Demonstration data | 3 |
-| **Total** | **42** |
+| API health check | 1 |
+| **Total** | **163** |
 
-Results recorded for the initial baseline release.
-These results represent functional testing, not fraud
-detection effectiveness.
+These results represent functional testing. Detection
+effectiveness is measured separately below.
+
+## Evaluation
+
+Measured on 120 synthetic payments (60 scams and 60 genuine)
+kept separate from the payments used to develop the rules.
+
+| Measure | Result |
+|:--------|-------:|
+| Scams that received a warning | 47 of 60 (78.3%) |
+| Scams that received the 15-second delay | 21 of 60 (35.0%) |
+| Genuine payments that received a warning | 11 of 60 (18.3%) |
+| Median extra time per payment | 1.15 ms |
+| Early confirmations refused by the server | 60 of 60 |
+
+The data is synthetic and no human participants were involved.
+The results do not show whether a warning or delay changes what
+a person decides.
+
+See the [full results](docs/evaluation/results.md) and the
+[dataset documentation](docs/evaluation/dataset.md).
 
 ## Development Roadmap
 
@@ -224,11 +273,11 @@ detection effectiveness.
 - [x] Wallet transaction processing
 - [x] REST API integration
 - [x] Baseline wallet interface
-- [ ] Rule-based security engine
-- [ ] Mandatory warning delay mechanism
-- [ ] Security decision audit logging
-- [ ] Synthetic evaluation datasets
-- [ ] Experimental evaluation
+- [x] Rule-based security engine
+- [x] Mandatory warning delay mechanism
+- [x] Security decision audit logging
+- [x] Synthetic evaluation datasets
+- [x] Experimental evaluation
 - [ ] Final research documentation
 
 ## Releases
