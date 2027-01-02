@@ -1,6 +1,13 @@
+"""Points, limits and scam words used by the security engine.
+
+Keeping every number here means a rule can be reviewed or changed without
+touching the scoring code in engine/risk.py.
+"""
 
 WARNING_THRESHOLD = 40
-DELAY_THRESHOLD = 70
+# Lowered from 70 using the development half of the dataset only: 34 of 60
+# scams were delayed instead of 22, for 1 of 60 genuine payments.
+DELAY_THRESHOLD = 60
 WARNING_DELAY_SECONDS = 15
 
 MAX_RISK_SCORE = 100
@@ -19,6 +26,11 @@ ESTABLISHING_ACCOUNT_POINTS = 10
 FIRST_RECIPIENT_POINTS = 15
 UNUSUAL_AMOUNT_POINTS = 25
 VELOCITY_POINTS = 20
+# One report warns about a first payment (25 + 15 = 40) but is not enough on
+# its own, which limits the harm one false report can do.
+# Reports from two people delay a first payment (45 + 15 = 60).
+ONE_REPORT_POINTS = 25
+SEVERAL_REPORTS_POINTS = 45
 
 # Nepali joins endings such as "को" (of) to the word before it.
 NEPALI_ENDINGS = ("", "को", "का", "की", "लाई")

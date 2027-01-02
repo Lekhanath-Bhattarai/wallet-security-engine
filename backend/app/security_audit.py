@@ -1,3 +1,4 @@
+"""Record every risk decision and summarise them for the Security Centre."""
 
 import json
 import time
@@ -60,6 +61,11 @@ SECURITY_ASSESSMENTS_SCHEMA = """
 
 
 def init_security_schema(db):
+    """Create the audit table.
+
+    Its CHECK allows only two cases: a low-risk payment linked to its
+    transaction, or a riskier one linked to its pending payment.
+    """
     db.executescript(SECURITY_ASSESSMENTS_SCHEMA)
 
 
@@ -74,6 +80,10 @@ def record_assessment(
     pending_payment_id=None,
     transaction_id=None,
 ):
+    """Save a decision in the same database transaction as the payment.
+
+    A payment therefore cannot exist without its security record.
+    """
     findings = [
         asdict(finding)
         for finding in assessment.findings
@@ -109,9 +119,12 @@ def record_assessment(
 
 
 def get_security_overview(db, user_id, *, now_ms=None):
+    """Return totals and the 50 most recent decisions for one user."""
     if now_ms is None:
         now_ms = time.time_ns() // 1_000_000
 
+    # A pending payment past its time limit is shown as expired, even if
+    # nobody has tried to confirm it since.
     status_query = """
         WITH assessment_records AS (
             SELECT
@@ -129,6 +142,13 @@ def get_security_overview(db, user_id, *, now_ms=None):
                 ) AS transaction_id,
 
                 u.username AS recipient_username,
+
+                EXISTS (
+                    SELECT 1
+                    FROM recipient_reports AS r
+                    WHERE r.recipient_wallet_id = a.recipient_wallet_id
+                      AND r.reporter_user_id = a.sender_user_id
+                ) AS reported,
 
                 CASE
                     WHEN p.status = 'pending'
@@ -205,6 +225,7 @@ def get_security_overview(db, user_id, *, now_ms=None):
 
     for row in rows:
         record = dict(row)
+        record["reported"] = bool(record["reported"])
 
         record["findings"] = json.loads(
             record.pop("findings_json")

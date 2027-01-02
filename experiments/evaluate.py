@@ -53,18 +53,20 @@ def dataset_hash(split):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def assess(row):
-    return risk.assess_transaction(
-        risk.TransactionMetadata(
-            amount_minor=int(row["amount_npr"]) * 100,
-            recipient_age_days=int(row["recipient_age_days"]),
-            first_time_recipient=bool(int(row["first_time_recipient"])),
-            outgoing_count_60m=int(row["outgoing_count_60m"]),
-            outgoing_count_30d=int(row["outgoing_count_30d"]),
-            outgoing_total_30d_minor=int(row["outgoing_total_30d_npr"]) * 100,
-            remarks=row["remarks"],
-        )
+def to_metadata(row):
+    return risk.TransactionMetadata(
+        amount_minor=int(row["amount_npr"]) * 100,
+        recipient_age_days=int(row["recipient_age_days"]),
+        first_time_recipient=bool(int(row["first_time_recipient"])),
+        outgoing_count_60m=int(row["outgoing_count_60m"]),
+        outgoing_count_30d=int(row["outgoing_count_30d"]),
+        outgoing_total_30d_minor=int(row["outgoing_total_30d_npr"]) * 100,
+        remarks=row["remarks"],
     )
+
+
+def assess(row):
+    return risk.assess_transaction(to_metadata(row))
 
 
 def points(assessment, keep=lambda rule_id: True):

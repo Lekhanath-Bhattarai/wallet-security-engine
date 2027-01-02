@@ -13,7 +13,7 @@
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
 
 ![Version](https://img.shields.io/badge/Release-v0.1.0--baseline-2563eb)
-![Tests](https://img.shields.io/badge/Tests-163%20Passed-success)
+![Tests](https://img.shields.io/badge/Tests-205%20Passed-success)
 ![Status](https://img.shields.io/badge/Status-In%20Development-orange)
 ![Environment](https://img.shields.io/badge/Environment-Simulation-grey)
 
@@ -49,6 +49,7 @@ digital wallet simulation using synthetic data.
 
 - User registration and authentication
 - Argon2id password hashing
+- Login blocked for five minutes after five wrong passwords
 - Server-managed session tokens
 - Virtual wallet balances in NPR
 - Atomic transaction processing
@@ -57,30 +58,33 @@ digital wallet simulation using synthetic data.
 - Responsive React interface
 - Rule-based risk score (0-100) for every payment, with reasons shown
 - Scam keyword checks in English, romanised Nepali and Nepali script
+- Reads common disguises of scam words, such as `l0ttery` or `f.e.e`
 - Warning and confirmation for medium-risk payments
 - Mandatory 15-second delay for high-risk payments, enforced by the server
+- Scam reporting, so that one victim's report warns the next person
 - Security Centre with assessment history and pending payment recovery
 - Automated backend testing
 
 ## How the Security Engine Works
 
-Each payment is checked against five rules:
+Each payment is checked against six rules:
 
 | Rule | Checks | Points |
 |:-----|:-------|-------:|
 | R1 | Age of the recipient account | 10, 20 or 40 |
 | R2 | First payment to this recipient | 15 |
-| R3 | Amount above three times the sender's recent average | 25 |
+| R3 | Amount above three times the sender's recent average, adding up split payments to a new recipient | 25 |
 | R4 | Several payments within 60 minutes | 20 |
 | R5 | Scam-related words in the remarks | 15 to 25 per category |
+| R6 | Recipient reported as a scam by other users | 25 or 45 |
 
 The points are added together, up to 100:
 
 | Score | Level | What happens |
 |:------|:------|:-------------|
 | 0-39 | Low | The payment completes immediately |
-| 40-69 | Medium | A warning is shown and the user must confirm |
-| 70-100 | High | A warning is shown and confirmation is blocked for 15 seconds |
+| 40-59 | Medium | A warning is shown and the user must confirm |
+| 60-100 | High | A warning is shown and confirmation is blocked for 15 seconds |
 
 Unconfirmed payments expire after five minutes.
 
@@ -228,19 +232,20 @@ python -m pytest backend/tests -v
 
 | Component | Tests Passed |
 |:----------|-------------:|
-| Risk engine | 44 |
-| Payment metadata | 21 |
+| Risk engine | 71 |
+| Payment metadata | 23 |
 | Payments and delay | 20 |
-| API integration | 22 |
+| API integration | 23 |
 | Wallet operations | 12 |
 | Security audit log | 10 |
 | Security Centre data | 9 |
+| Scam reports | 5 |
 | Database integrity | 8 |
-| Authentication | 8 |
-| Evaluation | 5 |
+| Authentication | 14 |
+| Evaluation | 6 |
 | Demonstration data | 3 |
 | API health check | 1 |
-| **Total** | **163** |
+| **Total** | **205** |
 
 These results represent functional testing. Detection
 effectiveness is measured separately below.
@@ -253,10 +258,15 @@ kept separate from the payments used to develop the rules.
 | Measure | Result |
 |:--------|-------:|
 | Scams that received a warning | 47 of 60 (78.3%) |
-| Scams that received the 15-second delay | 21 of 60 (35.0%) |
+| Scams that received the 15-second delay | 34 of 60 (56.7%) |
 | Genuine payments that received a warning | 11 of 60 (18.3%) |
-| Median extra time per payment | 1.15 ms |
+| Genuine payments that received the 15-second delay | 3 of 60 (5.0%) |
+| Median extra time per payment | 0.84 ms |
 | Early confirmations refused by the server | 60 of 60 |
+
+The engine was also attacked with disguised words and split payments.
+It now handles seven common disguises, but vague remarks and unusual
+spellings can still avoid the keyword check.
 
 The data is synthetic and no human participants were involved.
 The results do not show whether a warning or delay changes what

@@ -1,3 +1,4 @@
+"""Create the demonstration accounts. Existing accounts are left alone."""
 
 from getpass import getpass
 
@@ -5,6 +6,7 @@ from backend.app.auth import password_hasher
 from backend.app.database import DB_PATH, get_db, init_db
 
 
+# Opening balances in paisa.
 DEMO_ACCOUNTS = {
     "demo_sender": 5000000,
     "demo_recipient": 1000000,
@@ -13,6 +15,7 @@ DEMO_ACCOUNTS = {
 
 
 def seed_demo_accounts(password, db_path=DB_PATH):
+    """Add any missing demo account and report what was created."""
     if not 12 <= len(password) <= 128:
         raise ValueError(
             "Password must contain 12 to 128 characters"

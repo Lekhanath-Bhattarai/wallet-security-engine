@@ -237,3 +237,74 @@ def test_assessment_is_repeatable(normal_transaction):
     second = assess_transaction(normal_transaction)
 
     assert first == second
+
+
+@pytest.mark.parametrize(
+    "remarks, expected_score",
+    [
+        ("l0tt3ry", 25),
+        ("1ottery", 25),
+        ("f.e.e", 20),
+        ("f e e", 20),
+        ("f_e_e", 20),
+        ("lot\u200btery", 25),
+        ("l\u043ettery", 25),
+        ("LOTTERRRRY", 25),
+        ("lotetry", 25),
+        ("comission", 25),
+        ("p r o c e s s i n g f e e", 20),
+    ],
+)
+def test_disguised_keywords(normal_transaction, remarks, expected_score):
+    result = assess_transaction(
+        replace(normal_transaction, remarks=remarks)
+    )
+
+    assert result.score == expected_score
+
+
+@pytest.mark.parametrize(
+    "remarks",
+    [
+        "custom cake", "change return", "cooking class", "looking good",
+        "room 101", "bus 5 seat 7", "J K Cement", "class 8 A B",
+        "k.c. family", "taxi", "charger", "secretary", "3 kg aalu",
+    ],
+)
+def test_innocent_remarks_not_treated_as_disguised(
+    normal_transaction, remarks
+):
+    result = assess_transaction(
+        replace(normal_transaction, remarks=remarks)
+    )
+
+    assert result.score == 0
+
+
+@pytest.mark.parametrize(
+    "already_sent, expected_score", [(200_000, 0), (200_001, 25)]
+)
+def test_split_payments_are_added_together(
+    normal_transaction, already_sent, expected_score
+):
+    result = assess_transaction(
+        replace(normal_transaction, new_recipient_total_24h_minor=already_sent)
+    )
+
+    assert result.score == expected_score
+
+
+def test_delay_starts_at_60(normal_transaction):
+    at_60 = replace(
+        normal_transaction,
+        recipient_age_days=3,
+        outgoing_count_60m=2,
+    )
+    at_55 = replace(
+        normal_transaction,
+        recipient_age_days=3,
+        first_time_recipient=True,
+    )
+
+    assert assess_transaction(at_60).delay_seconds == 15
+    assert assess_transaction(at_55).level == RiskLevel.MEDIUM

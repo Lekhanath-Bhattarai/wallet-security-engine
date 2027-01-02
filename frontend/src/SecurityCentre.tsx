@@ -27,6 +27,7 @@ export interface SecurityAssessment {
   risk_level: 'low' | 'medium' | 'high'
   status: 'completed' | 'cancelled' | 'expired' | 'pending'
   created_at_ms: number
+  reported: boolean
   findings: RiskFinding[]
 }
 
@@ -56,6 +57,7 @@ interface Props {
   reviewDisabled: boolean
   onRefresh: () => void
   onReview: (paymentId: string) => void
+  onReport: (assessmentId: number, recipient: string) => void
 }
 
 function currency(paisa: number) {
@@ -65,6 +67,7 @@ function currency(paisa: number) {
   })}`
 }
 
+// Always show Nepal time, whatever the device is set to.
 function formatDate(value: number) {
   return new Date(value).toLocaleString('en-GB', {
     timeZone: 'Asia/Kathmandu',
@@ -73,6 +76,8 @@ function formatDate(value: number) {
   })
 }
 
+// Shows the user's risk history. It only displays data from App.tsx and
+// never changes a payment itself.
 function SecurityCentre({
   overview,
   pendingPayments,
@@ -81,6 +86,7 @@ function SecurityCentre({
   reviewDisabled,
   onRefresh,
   onReview,
+  onReport,
 }: Props) {
   const stats = overview?.statistics
 
@@ -294,6 +300,20 @@ function SecurityCentre({
                     </div>
                   ))
                 )}
+
+                <button
+                  type="button"
+                  className="security-refresh report-button"
+                  disabled={assessment.reported || reviewDisabled}
+                  onClick={() => onReport(
+                    assessment.id,
+                    assessment.recipient_username,
+                  )}
+                >
+                  {assessment.reported
+                    ? 'Reported as scam'
+                    : 'Report recipient as scam'}
+                </button>
               </div>
             </details>
           ))

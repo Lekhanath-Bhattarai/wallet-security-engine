@@ -59,6 +59,23 @@ def serve(mode, port, db_path):
                 (user.lastrowid, 10**10),
             )
 
+        # Every sender already knows the shop, as in an ordinary payment.
+        db.execute(
+            """
+            INSERT INTO transactions (
+                sender_wallet_id, recipient_wallet_id,
+                amount_paisa, created_at
+            )
+            SELECT w.id, shop.id, 50000, datetime('now', '-10 days')
+            FROM wallets AS w
+            JOIN users AS u ON u.id = w.user_id
+            JOIN wallets AS shop ON shop.user_id = (
+                SELECT id FROM users WHERE username = 'old_shop'
+            )
+            WHERE u.username LIKE 'sender%'
+            """
+        )
+
     if mode == "baseline":
         main.initiate_payment = transfer_money
 

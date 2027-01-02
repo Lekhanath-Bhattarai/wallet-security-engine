@@ -1,12 +1,18 @@
+"""The web API. It checks requests and calls the wallet and payment code.
+
+Every wallet route takes the user from the session token, never from the
+request, so one user cannot act on another user's wallet.
+"""
 
 from contextlib import asynccontextmanager
 
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Path
 from fastapi.security import HTTPBearer
 from pydantic import BaseModel, ConfigDict, Field
 
 from backend.app.auth import (
     AuthenticationError,
+    LoginBlockedError,
     get_authenticated_user,
     login_user,
     logout_user,
@@ -23,10 +29,13 @@ from backend.app.payments import (
     confirm_payment,
     cancel_payment,
 )
+from backend.app.reports import report_recipient
 from backend.app.security_audit import get_security_overview
 from backend.app.pending import get_pending_payments
 
 
+# extra="forbid" refuses unknown fields, so a client cannot send its own
+# risk score or delay.
 class RegisterRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -60,6 +69,7 @@ class PaymentActionRequest(BaseModel):
 
 
 def create_app(db_path=DB_PATH):
+    """Build the application. Tests pass a temporary database."""
 
     @asynccontextmanager
     async def lifespan(application):
@@ -140,7 +150,17 @@ def create_app(db_path=DB_PATH):
                 "token_type": "bearer",
             }
 
+        # Checked first because it is a kind of AuthenticationError.
+        except LoginBlockedError as exc:
+            raise HTTPException(
+                status_code=429,
+                detail="Too many login attempts. Please try again later.",
+                headers={"Retry-After": str(exc.retry_after)},
+            ) from exc
+
         except AuthenticationError as exc:
+            # The same message for both cases, so that it does not reveal
+            # which usernames exist.
             raise HTTPException(
                 status_code=401,
                 detail="Invalid credentials",
@@ -269,6 +289,21 @@ def create_app(db_path=DB_PATH):
                 db=db,
                 user_id=user["id"],
             )
+
+    @app.post(
+        "/wallet/security/{assessment_id}/report",
+        tags=["Security"],
+    )
+    def report(
+        assessment_id: int = Path(ge=1, le=2**63 - 1),
+        user: dict = Depends(current_user),
+    ):
+        try:
+            with get_db(db_path) as db:
+                return report_recipient(db, user["id"], assessment_id)
+
+        except WalletError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
 
     return app
 

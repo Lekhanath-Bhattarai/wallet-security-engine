@@ -1,0 +1,339 @@
+{
+  "seed": 20270102,
+  "disguised_remarks": {
+    "no disguise": {
+      "kind": "reference",
+      "before": {
+        "payments": 35,
+        "warned": 32,
+        "warned_95ci": [
+          0.776,
+          0.97
+        ],
+        "delayed": 27
+      },
+      "after": {
+        "payments": 35,
+        "warned": 32,
+        "warned_95ci": [
+          0.776,
+          0.97
+        ],
+        "delayed": 27
+      }
+    },
+    "number for letter (l0tt3ry)": {
+      "kind": "known",
+      "before": {
+        "payments": 35,
+        "warned": 15,
+        "warned_95ci": [
+          0.28,
+          0.591
+        ],
+        "delayed": 2
+      },
+      "after": {
+        "payments": 35,
+        "warned": 32,
+        "warned_95ci": [
+          0.776,
+          0.97
+        ],
+        "delayed": 27
+      }
+    },
+    "dots inside words (f.e.e)": {
+      "kind": "known",
+      "before": {
+        "payments": 35,
+        "warned": 14,
+        "warned_95ci": [
+          0.256,
+          0.564
+        ],
+        "delayed": 2
+      },
+      "after": {
+        "payments": 35,
+        "warned": 32,
+        "warned_95ci": [
+          0.776,
+          0.97
+        ],
+        "delayed": 27
+      }
+    },
+    "spaces inside words (f e e)": {
+      "kind": "known",
+      "before": {
+        "payments": 35,
+        "warned": 14,
+        "warned_95ci": [
+          0.256,
+          0.564
+        ],
+        "delayed": 2
+      },
+      "after": {
+        "payments": 35,
+        "warned": 32,
+        "warned_95ci": [
+          0.776,
+          0.97
+        ],
+        "delayed": 27
+      }
+    },
+    "invisible characters": {
+      "kind": "known",
+      "before": {
+        "payments": 35,
+        "warned": 14,
+        "warned_95ci": [
+          0.256,
+          0.564
+        ],
+        "delayed": 2
+      },
+      "after": {
+        "payments": 35,
+        "warned": 32,
+        "warned_95ci": [
+          0.776,
+          0.97
+        ],
+        "delayed": 27
+      }
+    },
+    "foreign look-alike letters": {
+      "kind": "known",
+      "before": {
+        "payments": 35,
+        "warned": 14,
+        "warned_95ci": [
+          0.256,
+          0.564
+        ],
+        "delayed": 2
+      },
+      "after": {
+        "payments": 35,
+        "warned": 32,
+        "warned_95ci": [
+          0.776,
+          0.97
+        ],
+        "delayed": 27
+      }
+    },
+    "repeated letters (feeeee)": {
+      "kind": "known",
+      "before": {
+        "payments": 35,
+        "warned": 14,
+        "warned_95ci": [
+          0.256,
+          0.564
+        ],
+        "delayed": 2
+      },
+      "after": {
+        "payments": 35,
+        "warned": 32,
+        "warned_95ci": [
+          0.776,
+          0.97
+        ],
+        "delayed": 27
+      }
+    },
+    "swapped letters (lotetry)": {
+      "kind": "known",
+      "before": {
+        "payments": 35,
+        "warned": 21,
+        "warned_95ci": [
+          0.436,
+          0.744
+        ],
+        "delayed": 9
+      },
+      "after": {
+        "payments": 35,
+        "warned": 30,
+        "warned_95ci": [
+          0.706,
+          0.937
+        ],
+        "delayed": 23
+      }
+    },
+    "missing vowels (lttry)": {
+      "kind": "unseen",
+      "before": {
+        "payments": 35,
+        "warned": 14,
+        "warned_95ci": [
+          0.256,
+          0.564
+        ],
+        "delayed": 2
+      },
+      "after": {
+        "payments": 35,
+        "warned": 15,
+        "warned_95ci": [
+          0.28,
+          0.591
+        ],
+        "delayed": 3
+      }
+    },
+    "sound-alike spelling (fea)": {
+      "kind": "unseen",
+      "before": {
+        "payments": 35,
+        "warned": 23,
+        "warned_95ci": [
+          0.492,
+          0.792
+        ],
+        "delayed": 12
+      },
+      "after": {
+        "payments": 35,
+        "warned": 23,
+        "warned_95ci": [
+          0.492,
+          0.792
+        ],
+        "delayed": 12
+      }
+    },
+    "harmless remark (personal)": {
+      "kind": "unseen",
+      "before": {
+        "payments": 35,
+        "warned": 14,
+        "warned_95ci": [
+          0.256,
+          0.564
+        ],
+        "delayed": 2
+      },
+      "after": {
+        "payments": 35,
+        "warned": 14,
+        "warned_95ci": [
+          0.256,
+          0.564
+        ],
+        "delayed": 2
+      }
+    },
+    "empty remark": {
+      "kind": "unseen",
+      "before": {
+        "payments": 35,
+        "warned": 14,
+        "warned_95ci": [
+          0.256,
+          0.564
+        ],
+        "delayed": 2
+      },
+      "after": {
+        "payments": 35,
+        "warned": 14,
+        "warned_95ci": [
+          0.256,
+          0.564
+        ],
+        "delayed": 2
+      }
+    }
+  },
+  "split_payments": {
+    "1": {
+      "before": {
+        "payments": 26,
+        "warned": 26,
+        "average_share_sent_before_warning": 0.0
+      },
+      "after": {
+        "payments": 26,
+        "warned": 26,
+        "average_share_sent_before_warning": 0.0
+      }
+    },
+    "2": {
+      "before": {
+        "payments": 26,
+        "warned": 22,
+        "average_share_sent_before_warning": 0.154
+      },
+      "after": {
+        "payments": 26,
+        "warned": 24,
+        "average_share_sent_before_warning": 0.115
+      }
+    },
+    "3": {
+      "before": {
+        "payments": 26,
+        "warned": 20,
+        "average_share_sent_before_warning": 0.282
+      },
+      "after": {
+        "payments": 26,
+        "warned": 26,
+        "average_share_sent_before_warning": 0.179
+      }
+    },
+    "5": {
+      "before": {
+        "payments": 26,
+        "warned": 19,
+        "average_share_sent_before_warning": 0.3
+      },
+      "after": {
+        "payments": 26,
+        "warned": 26,
+        "average_share_sent_before_warning": 0.146
+      }
+    }
+  },
+  "reports": {
+    "scam, 0 report(s)": {
+      "payments": 60,
+      "warned": 47,
+      "delayed": 34
+    },
+    "scam, 1 report(s)": {
+      "payments": 60,
+      "warned": 60,
+      "delayed": 55
+    },
+    "scam, 2 report(s)": {
+      "payments": 60,
+      "warned": 60,
+      "delayed": 60
+    },
+    "genuine, 0 report(s)": {
+      "payments": 60,
+      "warned": 11,
+      "delayed": 3
+    },
+    "genuine, 1 report(s)": {
+      "payments": 60,
+      "warned": 45,
+      "delayed": 15
+    },
+    "genuine, 2 report(s)": {
+      "payments": 60,
+      "warned": 60,
+      "delayed": 45
+    }
+  }
+}

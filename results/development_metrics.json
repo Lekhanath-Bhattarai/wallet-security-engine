@@ -520,19 +520,19 @@
       ]
     },
     "mandatory_delay": {
-      "scams_caught": 22,
+      "scams_caught": 34,
       "scams": 60,
-      "recall": 0.367,
+      "recall": 0.567,
       "recall_95ci": [
-        0.256,
-        0.493
+        0.441,
+        0.684
       ],
-      "false_alarms": 0,
+      "false_alarms": 1,
       "genuine": 60,
-      "false_alarm_rate": 0.0,
+      "false_alarm_rate": 0.017,
       "false_alarm_95ci": [
-        0,
-        0.06
+        0.003,
+        0.089
       ]
     },
     "warning_recall_weighted_by_police_mix": 0.721,

@@ -1,9 +1,16 @@
 
+"""List payments that are still waiting for the user's decision."""
+
 import json
 import time
 
 
 def get_pending_payments(db, user_id, *, now_ms=None):
+    """Return this user's unfinished payments, newest first.
+
+    Times are also sent as "milliseconds left", because the clock on the
+    user's device may be wrong.
+    """
     if now_ms is None:
         now_ms = time.time_ns() // 1_000_000
 

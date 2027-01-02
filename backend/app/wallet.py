@@ -1,12 +1,17 @@
+"""Wallet balances, transfers and transaction history.
+
+Money is stored as whole paisa (NPR 1 = 100 paisa) to avoid rounding errors.
+"""
 
 from backend.app.database import DB_PATH, get_db
 
 
 class WalletError(Exception):
-    pass
+    """A wallet action was refused."""
 
 
 def get_balance(user_id, db_path=DB_PATH):
+    """Return the wallet belonging to this user."""
     with get_db(db_path) as db:
         wallet = db.execute(
             """
@@ -30,6 +35,11 @@ def transfer_money_in_db(
     amount_paisa,
     remarks="",
 ):
+    """Move money using the caller's open database transaction.
+
+    The debit, credit and history record are saved together or not at all.
+    """
+    # type() is used because Python counts True as the integer 1.
     if type(amount_paisa) is not int or amount_paisa <= 0:
         raise WalletError("Invalid transaction amount")
 
@@ -72,6 +82,8 @@ def transfer_money_in_db(
     if sender["balance_paisa"] < amount_paisa:
         raise WalletError("Insufficient balance")
 
+    # The balance is checked again inside the update, so two payments at the
+    # same moment cannot spend the same money.
     debit = db.execute(
         """
         UPDATE wallets
@@ -125,6 +137,7 @@ def transfer_money(
     remarks="",
     db_path=DB_PATH,
 ):
+    """Transfer without a risk check. Only the baseline experiment uses it."""
     with get_db(db_path) as db:
         db.execute("BEGIN IMMEDIATE")
 
@@ -138,6 +151,7 @@ def transfer_money(
 
 
 def get_transaction_history(user_id, db_path=DB_PATH):
+    """Return payments sent or received by this user, newest first."""
     with get_db(db_path) as db:
         wallet = db.execute(
             "SELECT id FROM wallets WHERE user_id = ?",

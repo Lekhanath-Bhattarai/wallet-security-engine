@@ -7,30 +7,30 @@
   "low_risk_payment": {
     "baseline": {
       "payments": 1000,
-      "median_ms": 11.96,
-      "mean_ms": 12.57,
-      "p95_ms": 16.3,
-      "p99_ms": 22.78
+      "median_ms": 9.68,
+      "mean_ms": 11.08,
+      "p95_ms": 16.26,
+      "p99_ms": 24.45
     },
     "secured": {
       "payments": 1000,
-      "median_ms": 13.2,
-      "mean_ms": 13.77,
-      "p95_ms": 18.35,
-      "p99_ms": 24.13
+      "median_ms": 10.53,
+      "mean_ms": 12.23,
+      "p95_ms": 17.93,
+      "p99_ms": 29.95
     },
-    "extra_per_pair_median_ms": 1.15,
+    "extra_per_pair_median_ms": 0.84,
     "extra_per_pair_median_95ci_ms": [
-      1.09,
-      1.22
+      0.8,
+      0.91
     ]
   },
   "high_risk_payment_until_warning": {
     "payments": 200,
-    "median_ms": 13.55,
-    "mean_ms": 15.17,
-    "p95_ms": 19.01,
-    "p99_ms": 95.63
+    "median_ms": 10.83,
+    "mean_ms": 13.58,
+    "p95_ms": 19.4,
+    "p99_ms": 114.93
   },
   "delay_enforcement": {
     "payments": 20,

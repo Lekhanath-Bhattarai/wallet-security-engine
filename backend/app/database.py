@@ -1,3 +1,4 @@
+"""SQLite connection handling and the main database tables."""
 
 import sqlite3
 from contextlib import contextmanager
@@ -11,6 +12,7 @@ DB_PATH = Path(__file__).resolve().parents[1] / "wallet.db"
 
 @contextmanager
 def get_db(db_path=DB_PATH):
+    """Open a connection that saves on success and undoes on any error."""
     connection = sqlite3.connect(db_path)
     connection.row_factory = sqlite3.Row
     connection.execute("PRAGMA foreign_keys = ON")
@@ -23,6 +25,11 @@ def get_db(db_path=DB_PATH):
 
 
 def init_db(db_path=DB_PATH):
+    """Create any missing tables. Existing data is never changed.
+
+    The CHECK constraints are a second line of defence: a negative balance
+    or an impossible payment state is refused even if the code has a mistake.
+    """
     with get_db(db_path) as connection:
         connection.executescript("""
             CREATE TABLE IF NOT EXISTS users (
@@ -61,6 +68,12 @@ def init_db(db_path=DB_PATH):
                 expires_at INTEGER NOT NULL,
                 FOREIGN KEY (user_id) REFERENCES users(id)
                     ON DELETE CASCADE
+            );
+
+            CREATE TABLE IF NOT EXISTS login_attempts (
+                username TEXT PRIMARY KEY,
+                attempts INTEGER NOT NULL,
+                expires_at INTEGER NOT NULL
             );
 
             CREATE TABLE IF NOT EXISTS pending_payments (
@@ -122,6 +135,12 @@ def init_db(db_path=DB_PATH):
         """)
 
         init_security_schema(connection)
+
+        # Imported here because reports.py needs wallet.py, which needs this
+        # module.
+        from backend.app.reports import init_report_schema
+
+        init_report_schema(connection)
 
 
 if __name__ == "__main__":

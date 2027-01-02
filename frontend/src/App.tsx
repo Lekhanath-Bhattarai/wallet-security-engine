@@ -65,6 +65,8 @@ interface ListedPayment extends RecoveredPayment {
   localExpiry: number
 }
 
+// Send a request to the server and return its answer. Server errors
+// become normal errors, so each screen can show the message.
 async function api<T>(
   path: string,
   token = '',
@@ -101,6 +103,7 @@ function formatCurrency(paisa: number) {
   })}`
 }
 
+// Turn "12.50" into 1250 paisa. Whole numbers avoid rounding errors.
 function parseAmount(value: string) {
   const cleaned = value.trim()
 
@@ -126,6 +129,8 @@ function parseAmount(value: string) {
 }
 
 function App() {
+  // The token is kept in memory only, so closing or reloading the page
+  // signs the user out.
   const [token, setToken] = useState('')
   const [user, setUser] = useState<User | null>(null)
   const [balance, setBalance] = useState(0)
@@ -157,6 +162,8 @@ function App() {
 
   const remainingSeconds = Math.ceil(remainingMs / 1000)
 
+  // Update the visible countdown. This is only a display: the server
+  // refuses an early confirmation even if this code is changed.
   useEffect(() => {
     if (!pending || pending.delay_seconds === 0) {
       return
@@ -184,6 +191,7 @@ function App() {
     setTransactions(history)
   }
 
+  // Load the Security Centre and any payments still waiting.
   async function refreshSecurity(session: string) {
     setSecurityLoading(true)
     setSecurityError('')
@@ -229,6 +237,7 @@ function App() {
     setRemainingMs(0)
   }
 
+  // Show the warning for a stored payment, continuing its countdown.
   function openPendingPayment(payment: RecoveredPayment) {
     const remaining = Math.max(
       0,
@@ -294,6 +303,8 @@ function App() {
     return () => window.clearTimeout(timer)
   }, [pendingPayments, token, busy])
 
+  // The payment has already succeeded here, so a failed refresh must not
+  // be reported as a failed payment.
   async function completePayment() {
     clearPaymentForm()
     setMessage('Payment completed successfully.')
@@ -353,6 +364,7 @@ function App() {
     }
   }
 
+  // Low-risk payments complete at once. Others open the warning.
   async function handleTransfer(event: FormEvent) {
     event.preventDefault()
 
@@ -532,6 +544,31 @@ function App() {
         block: 'start',
       })
 
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  // Warn other users about a recipient. Asked twice because a false
+  // report affects someone else's account.
+  async function handleReport(assessmentId: number, recipient: string) {
+    if (busy || securityLoading) return
+
+    if (!window.confirm(
+      `Report ${recipient} as a scam? Other users will be warned.`,
+    )) return
+
+    setBusy(true)
+
+    try {
+      await api(
+        `/wallet/security/${assessmentId}/report`, token, 'POST',
+      )
+      await refreshSecurity(token)
+    } catch (err) {
+      setSecurityError(
+        err instanceof Error ? err.message : 'Could not send the report.',
+      )
     } finally {
       setBusy(false)
     }
@@ -916,6 +953,9 @@ function App() {
             if (!busy && !securityLoading) {
               void refreshSecurity(token)
             }
+          }}
+          onReport={(assessmentId, recipient) => {
+            void handleReport(assessmentId, recipient)
           }}
           onReview={(paymentId) => {
             void handleReviewPending(paymentId)

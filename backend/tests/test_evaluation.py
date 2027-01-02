@@ -48,3 +48,13 @@ def test_config_is_restored():
         assert risk.config is baseline_config
 
     assert risk.config is config
+
+
+def test_plain_matching_is_switched_back():
+    from experiments.attack import plain_matching
+
+    with plain_matching():
+        assert risk.matching_categories("l0ttery") == []
+        assert risk.matching_categories("lottery") == ["prize"]
+
+    assert risk.matching_categories("l0ttery") == ["prize"]

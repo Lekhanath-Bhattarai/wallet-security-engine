@@ -464,3 +464,21 @@ def test_transfer_rejects_client_supplied_risk_score(
 
     assert response.status_code == 422
     assert sender_balance(client, accounts) == 500000
+
+
+def test_repeated_wrong_passwords_are_blocked(client):
+    register(client, "guess_target")
+    wrong = {"username": "guess_target", "password": "WrongPassword123"}
+
+    codes = [
+        client.post("/auth/login", json=wrong).status_code
+        for _ in range(5)
+    ]
+    response = client.post(
+        "/auth/login",
+        json={"username": "guess_target", "password": PASSWORD},
+    )
+
+    assert codes == [401] * 5
+    assert response.status_code == 429
+    assert 0 < int(response.headers["Retry-After"]) <= 300

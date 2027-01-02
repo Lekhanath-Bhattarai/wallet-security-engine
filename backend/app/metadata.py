@@ -1,7 +1,13 @@
+"""Collect the facts about a payment that the risk engine needs.
+
+Only the wallet's own records are used. Nothing is read from the user's
+phone, messages or screen.
+"""
 
 from datetime import datetime, timedelta, timezone
 
 from backend.app.database import DB_PATH, get_db
+from backend.app.reports import count_reports
 from backend.app.wallet import WalletError
 from engine.risk import TransactionMetadata, assess_transaction
 
@@ -15,6 +21,11 @@ def extract_transaction_metadata(
     *,
     now=None,
 ):
+    """Check the payment and describe it for the risk engine.
+
+    The account age and history come from the database, never from the
+    request, so the sender's browser cannot make a payment look safer.
+    """
     if type(amount_paisa) is not int or amount_paisa <= 0:
         raise WalletError("Invalid transaction amount")
 
@@ -156,6 +167,38 @@ def extract_transaction_metadata(
         ),
     ).fetchone()
 
+    # Money already sent to a recipient who was first paid within the last 24
+    # hours, so that one large payment to a stranger cannot be hidden by
+    # splitting it. Repeat payments to a familiar shop are not added up.
+    cutoff_24h = (
+        now - timedelta(hours=24)
+    ).strftime("%Y-%m-%d %H:%M:%S")
+
+    recent_to_recipient = db.execute(
+        """
+        SELECT
+            SUM(amount_paisa) AS total_paisa,
+            MIN(created_at) AS first_paid_at
+        FROM transactions
+        WHERE sender_wallet_id = ?
+          AND recipient_wallet_id = ?
+          AND created_at <= ?
+        """,
+        (
+            sender_wallet_id,
+            recipient_wallet_id,
+            current_time,
+        ),
+    ).fetchone()
+
+    new_recipient_total = 0
+
+    if (
+        recent_to_recipient["first_paid_at"] is not None
+        and recent_to_recipient["first_paid_at"] >= cutoff_24h
+    ):
+        new_recipient_total = recent_to_recipient["total_paisa"]
+
     return TransactionMetadata(
         amount_minor=amount_paisa,
         recipient_age_days=recipient_age_days,
@@ -166,6 +209,12 @@ def extract_transaction_metadata(
             "outgoing_total_30d_paisa"
         ],
         remarks=remarks,
+        new_recipient_total_24h_minor=new_recipient_total,
+        recipient_reports=count_reports(
+            db,
+            recipient_wallet_id,
+            int(now.timestamp() * 1000),
+        ),
     )
 
 
@@ -178,6 +227,7 @@ def assess_wallet_payment(
     *,
     now=None,
 ):
+    """Assess a payment without sending it or saving anything."""
     with get_db(db_path) as db:
         db.execute("BEGIN")
 

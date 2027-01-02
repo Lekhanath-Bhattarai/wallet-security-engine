@@ -371,3 +371,23 @@ def test_remarks_length_rejected(metadata_db):
             metadata_db,
             remarks="a" * 251,
         )
+
+
+@pytest.mark.parametrize(
+    "first_payment_age, expected_total",
+    [
+        (timedelta(hours=24), 3_000),
+        # Familiar recipient: later payments are not added together.
+        (timedelta(hours=24, seconds=1), 0),
+    ],
+)
+def test_recent_total_to_new_recipient(
+    metadata_db, first_payment_age, expected_total
+):
+    add_transaction(metadata_db, 10, 20, 2_000, NOW - first_payment_age)
+    add_transaction(metadata_db, 10, 20, 1_000, NOW - timedelta(hours=1))
+    add_transaction(metadata_db, 10, 30, 8_000, NOW - timedelta(hours=1))
+
+    metadata = read_metadata(metadata_db)
+
+    assert metadata.new_recipient_total_24h_minor == expected_total

@@ -1,3 +1,9 @@
+"""The payment flow: assess, then complete, warn or delay.
+
+Low risk completes immediately. Medium risk waits for the user to confirm.
+High risk also refuses confirmation until the mandatory delay has passed.
+The server decides all of this, so changing the web page cannot skip it.
+"""
 
 import json
 import time
@@ -13,6 +19,7 @@ from backend.app.wallet import WalletError, transfer_money_in_db
 from engine.risk import RiskLevel, assess_transaction
 
 
+# An unconfirmed payment cannot be completed after this time.
 PAYMENT_EXPIRY_SECONDS = 300
 
 
@@ -21,6 +28,10 @@ def current_time_ms():
 
 
 def get_owned_payment(db, payment_id, sender_user_id):
+    """Find a payment that belongs to this user.
+
+    Someone else's payment gives the same error as one that does not exist.
+    """
     payment = db.execute(
         """
         SELECT
@@ -44,6 +55,7 @@ def get_owned_payment(db, payment_id, sender_user_id):
 
 
 def payment_status(payment):
+    """Return the payment details that the web page may see."""
     return {
         "payment_id": payment["id"],
         "status": payment["status"],
@@ -64,7 +76,13 @@ def initiate_payment(
     *,
     now_ms=None,
 ):
+    """Assess a new payment and complete it only if the risk is low.
+
+    Tests pass now_ms so that they do not have to wait for real time.
+    """
     with get_db(db_path) as db:
+        # Take the write lock first, so the payment history cannot change
+        # between the risk check and the transfer.
         db.execute("BEGIN IMMEDIATE")
 
         evaluation_ms = (
@@ -141,6 +159,7 @@ def initiate_payment(
                 "delay_seconds": 0,
             }
 
+        # Medium or high risk: store the payment without moving any money.
         payment_id = uuid.uuid4().hex
         delay_seconds = assessment.delay_seconds
 
@@ -216,6 +235,7 @@ def confirm_payment(
     *,
     now_ms=None,
 ):
+    """Complete a stored payment, if its delay is over and it has not expired."""
     with get_db(db_path) as db:
         db.execute("BEGIN IMMEDIATE")
 
@@ -228,6 +248,7 @@ def confirm_payment(
             sender_user_id,
         )
 
+        # Confirming twice returns the first result and never pays twice.
         if payment["status"] == "completed":
             return payment_status(payment)
 
@@ -252,6 +273,7 @@ def confirm_payment(
                 "status": "expired",
             }
 
+        # The mandatory delay, measured with the server's own clock.
         if now_ms < payment["ready_at_ms"]:
             raise WalletError(
                 "Mandatory warning delay is still active"
@@ -291,6 +313,7 @@ def cancel_payment(
     *,
     now_ms=None,
 ):
+    """Cancel a stored payment. This is allowed during the delay."""
     with get_db(db_path) as db:
         db.execute("BEGIN IMMEDIATE")
 
